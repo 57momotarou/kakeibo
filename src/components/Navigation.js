@@ -26,7 +26,7 @@ export const VIEW_CONFIG = {
   debt:           { el: null, title: null,               showTabs: true  },
   recurring:      { el: null, title: "くり返し入力（固定費）", showTabs: true },
   data:           { el: null, title: "バックアップ・書き出し", showTabs: true },
-  payslip:        { el: null, title: "給与明細の取り込み", showTabs: true },
+  payslip:        { el: null, title: "給与明細", showTabs: true },
   pcLink:         { el: null, title: "PC連携", showTabs: true },
 };
 
@@ -208,7 +208,6 @@ export function initNavigationEvents() {
   document.getElementById("goReset").addEventListener("click",      () => navigate("reset"));
   document.getElementById("goRecurring").addEventListener("click",  () => navigate("recurring"));
   document.getElementById("goData").addEventListener("click",       () => navigate("data"));
-  document.getElementById("goPayslip").addEventListener("click",    () => navigate("payslip"));
   document.getElementById("goPcLink").addEventListener("click",     () => navigate("pcLink"));
 
   document.getElementById("homeTab").addEventListener("click",        () => switchToTab("home"));

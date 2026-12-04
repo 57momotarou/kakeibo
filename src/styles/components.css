@@ -1280,3 +1280,29 @@ body.back-gesture-active #pageWrapper { z-index: 1; }
 .pc-error-row b { font-size: 13px; color: #222; word-break: break-all; }
 .pc-error-row small { color: #aaa; }
 .payslip-from-pc { font-size: 12px; font-weight: bold; color: #2e7d32; background: #e8f5e9; border-radius: 6px; padding: 6px 10px; margin-bottom: 10px; }
+
+/* ===================================
+   給与明細：内訳の折りたたみ・取り込み履歴への入口（2026-12-05）
+=================================== */
+.payslip-detail { margin: 4px 0 14px; border-top: 1px solid #eee; }
+.payslip-detail > summary,
+.payslip-code-box > summary {
+  cursor: pointer;
+  padding: 12px 0 6px;
+  font-size: 14px;
+  color: #555;
+}
+.payslip-code-box > summary { padding: 2px 0; font-weight: bold; color: #333; }
+.payslip-code-box[open] > summary { margin-bottom: 10px; }
+.payslip-convert { border: 1px solid #ffcc80; background: #fff8e1; }
+.pc-hist-menu { margin: 12px 0; border-bottom: 1px solid #e8e8e8; }
+.pc-hist-menu .settings-menu-item { border-bottom: none; }
+.pc-hist-sub { display: block; margin-top: 3px; font-size: 11px; font-weight: normal; color: #888; }
+.pc-hist-sub.is-warn { color: #e65100; }
+
+/* iPhoneを横向きにしたとき、カメラの切り欠きに中身が重ならないようにする（縦向きでは0） */
+#pageWrapper {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+.fab-add, .fab-menu { right: calc(16px + env(safe-area-inset-right)); }

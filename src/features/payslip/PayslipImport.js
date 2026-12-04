@@ -1,20 +1,19 @@
 /**
  * features/payslip/PayslipImport.js
- * 給与明細の取り込み（PCの kyuyo_reader で作ったコード／ファイルを読み込む）
+ * 給与明細の確認・記録・取り込み履歴（PCの kyuyo_reader が読んだ明細を使う）
  * - コードの中身は「項目名・金額・日付」だけ（名前や職員番号は入っていない）
- * - 内訳ごと（総支給＋控除）または手取りだけを出入金に記録
- * - 控除項目のカテゴリは項目名ごとに覚えて、次回から自動で選ぶ
- * - 給与天引きの借入返済は、返済管理の借入に充てられる
- * - PC連携（PcLink.js）から届いた明細も、この画面で確認して記録する
+ * - 出入金には手取り（差引支給額）を収入として1件だけ記録する（税金・保険料は支出にしない）
+ * - 控除の内訳は取り込み履歴に残し、年ごとの合計（所得税・社会保険など）を出す
+ * - 給与天引きの借入返済は、返済管理の借入に充てられる（支出としては記録しない）
+ * - PC連携（PcLink.js）から届いた明細は、この画面で確認して記録する
+ * - 取り込み履歴は PC連携画面の「取り込んだ給与明細」から開く。コードでの取り込みは予備
  */
 
 import {
   records, saveRecords, setRecords,
   payslips, savePayslips, setPayslips,
   debts, saveDebts, tabVisibility,
-  childCategories,
 } from "../../store.js";
-import { PARENT_CATEGORIES } from "../../constants/categories.js";
 import { todayStr } from "../../utils/calendar.js";
 import { escapeHtml } from "../../utils/html.js";
 import { showToast } from "../../components/Modal.js";
@@ -112,22 +111,25 @@ export function renderPayslipView() {
   const view = document.getElementById("payslipView");
   if (!view) return;
   view.innerHTML = "";
-  if (draft) view.appendChild(buildPreview());
-  else       view.appendChild(buildInputCard());
+  if (draft) { view.appendChild(buildPreview()); return; }   // 確認画面
+  view.appendChild(buildConvertNotice());                     // 取り込み履歴
   view.appendChild(buildHistory());
+  view.appendChild(buildInputCard());                         // 予備：コードで取り込む
 }
 
 function buildInputCard() {
   const card = document.createElement("div");
   card.className = "data-card";
   card.innerHTML = `
-    <div class="data-card-title">📄 給与明細の取り込み</div>
-    <p class="data-desc">PCの読み取りツール（kyuyo_reader）で給与明細PDFを読み取ると、コードがコピーされます。それをスマホに送って、ここに貼り付けてください。</p>
-    <textarea id="payslipCode" class="payslip-code" placeholder="KKB1. で始まるコードを貼り付け" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
-    <button class="btn-primary" id="payslipReadBtn">読み込む</button>
-    <button class="btn-blue" id="payslipFileBtn">ファイルから読み込む</button>
-    <input type="file" id="payslipFile" accept=".json,application/json" style="display:none">
-    <p class="data-note">※ コードの中身は項目名・金額・日付だけです。名前や職員番号は入っていません。</p>
+    <details class="payslip-code-box">
+      <summary>コードで取り込む（PCにつながらないとき）</summary>
+      <p class="data-desc">PCで kyuyo_reader.bat に給与明細のPDFをドラッグすると、コードがコピーされます。それをスマホに送って、ここに貼り付けてください。</p>
+      <textarea id="payslipCode" class="payslip-code" placeholder="KKB1. で始まるコードを貼り付け" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+      <button class="btn-primary" id="payslipReadBtn">読み込む</button>
+      <button class="btn-blue" id="payslipFileBtn">ファイルから読み込む</button>
+      <input type="file" id="payslipFile" accept=".json,application/json" style="display:none">
+      <p class="data-note">※ コードの中身は項目名・金額・日付だけです。名前や職員番号は入っていません。</p>
+    </details>
   `;
   const area = card.querySelector("#payslipCode");
   const read = text => {
@@ -153,12 +155,10 @@ function buildInputCard() {
 }
 
 function makeDraft(data, source = null) {
-  const lastMode = localStorage.getItem("payslipMode") || "detail";
   return {
     ...data,
     source,   // { type: "pc", id } … PC連携から届いたもの
     date: data.payDate || todayStr(),
-    mode: lastMode === "net" ? "net" : "detail",
     items: data.items.map(it => ({
       ...it,
       // 種類が分からない項目はいったん控除にしておく（画面で切り替えられる）
@@ -202,36 +202,32 @@ function titleOf(d) {
   return d.kind === "bonus" ? `${m}月 賞与` : `${m}月分給与`;
 }
 
-function categoryOptionsHtml(selected) {
-  let html = "";
-  PARENT_CATEGORIES
-    .filter(p => p.type === "expense")
-    .forEach(p => {
-      html += `<optgroup label="${escapeHtml(p.name)}">`;
-      (childCategories[p.id] || []).forEach(c => {
-        const v = `${p.id}/${c.name}`;
-        html += `<option value="${escapeHtml(v)}"${v === selected ? " selected" : ""}>${escapeHtml(c.name)}</option>`;
-      });
-      html += "</optgroup>";
-    });
-  const showDebts = tabVisibility.debt && debts.some(d => d.balance > 0);
-  if (showDebts) {
-    html += `<optgroup label="返済管理の借入に充てる">`;
-    debts.filter(d => d.balance > 0).forEach(d => {
-      const v = "debt:" + d.id;
-      html += `<option value="${escapeHtml(v)}"${v === selected ? " selected" : ""}>📉 ${escapeHtml(d.name)}</option>`;
-    });
-    html += "</optgroup>";
-  }
-  html += `<option value="skip"${selected === "skip" ? " selected" : ""}>記録しない（貯金など）</option>`;
+/** 給与天引きの返済を、返済管理の借入に充てられる項目か */
+function canApplyDebt(item) {
+  if (item.sec !== "ded" || !tabVisibility.debt || !debts.some(d => d.balance > 0)) return false;
+  return (item.cat || "").startsWith("debt:") || /貸付|返済|ローン/.test(item.name);
+}
+
+function debtOptionsHtml(selected) {
+  let html = `<option value="">返済管理には入れない</option>`;
+  debts.filter(d => d.balance > 0).forEach(d => {
+    const v = "debt:" + d.id;
+    html += `<option value="${escapeHtml(v)}"${v === selected ? " selected" : ""}>📉 ${escapeHtml(d.name)} の返済に充てる</option>`;
+  });
   return html;
+}
+
+/** 内訳を開いて見てもらったほうがいい明細か（合計が合わない・種類が分からない項目・借入に充てられる項目） */
+function needsReview(d) {
+  const s = sums(d);
+  const off = (expect, actual) => expect != null && expect !== actual;
+  return off(d.totals.gross, s.pay) || off(d.totals.ded, s.ded) || off(d.totals.net, s.gross - s.dedT)
+    || d.items.some(i => i.unknown || canApplyDebt(i));
 }
 
 function buildPreview() {
   const card = document.createElement("div");
   card.className = "data-card payslip-preview";
-  const isNet = draft.mode === "net";
-
   const fromPc = draft.source?.type === "pc";
   card.innerHTML = `
     ${fromPc ? '<div class="payslip-from-pc">💻 PCから届いた明細です</div>' : ""}
@@ -241,16 +237,12 @@ function buildPreview() {
     </div>
     <label class="field-label">支給日（記録する日付）</label>
     <input type="date" id="payslipDate">
-    <label class="field-label">記録のしかた</label>
-    <div class="type-toggle" id="payslipMode">
-      <button class="type-toggle-btn${isNet ? "" : " active"}" data-value="detail">内訳ごと</button>
-      <button class="type-toggle-btn${isNet ? " active" : ""}" data-value="net">手取りだけ</button>
-    </div>
-    <p class="field-hint">${isNet
-      ? "手取り（差引支給額）を収入として1件だけ記録します。"
-      : "総支給額を収入に、税金・社会保険などの控除を支出として記録します（差し引きで手取りになります）。"}</p>
     <div class="payslip-checks" id="payslipChecks"></div>
-    <div id="payslipItems"></div>
+    <p class="field-hint">手取り（差引支給額）を収入として記録します。税金や保険料は記録しません。</p>
+    <details class="payslip-detail" id="payslipDetail"${needsReview(draft) ? " open" : ""}>
+      <summary>内訳を見る・直す（${draft.items.length}項目）</summary>
+      <div id="payslipItems"></div>
+    </details>
     <button class="btn-primary" id="payslipSave">出入金に記録する</button>
     ${fromPc ? '<button class="btn-danger" id="payslipSkip">この明細は取り込まない</button>' : ""}
   `;
@@ -260,13 +252,6 @@ function buildPreview() {
     draft = null;
     if (fromPc) goBack();          // 「あとで」：受け取り待ちのまま前の画面へ
     else renderPayslipView();      // 「やり直す」：貼り付けからやり直す
-  });
-  card.querySelector("#payslipMode").addEventListener("click", e => {
-    const b = e.target.closest(".type-toggle-btn");
-    if (!b) return;
-    draft.mode = b.dataset.value;
-    localStorage.setItem("payslipMode", draft.mode);
-    renderPayslipView();
   });
 
   const itemsEl  = card.querySelector("#payslipItems");
@@ -293,7 +278,7 @@ function buildPreview() {
       const list = draft.items.filter(i => i.sec === sec);
       const head = document.createElement("div");
       head.className = "payslip-sec-head";
-      head.textContent = label + (sec === "ded" && !isNet ? "（カテゴリを選べます）" : "");
+      head.textContent = label;
       itemsEl.appendChild(head);
       if (list.length === 0) {
         const p = document.createElement("div");
@@ -339,22 +324,18 @@ function buildPreview() {
       row.appendChild(sw);
     }
 
-    // 控除のカテゴリ（内訳ごとのとき）／借入への充当（手取りだけでも選べる）
-    if (item.sec === "ded") {
+    // 給与天引きの返済 → 返済管理の借入に充てる（返済管理を使っているときだけ）
+    if (canApplyDebt(item)) {
       const sel = document.createElement("select");
       sel.className = "payslip-cat";
-      sel.innerHTML = categoryOptionsHtml(item.cat);
-      sel.value = item.cat;
-      sel.addEventListener("change", () => { item.cat = sel.value; });
-      if (isNet) {
-        // 手取りだけのときは、借入への充当だけ選べるようにする
-        const isDebt = (item.cat || "").startsWith("debt:");
-        if (tabVisibility.debt && debts.some(d => d.balance > 0) && (isDebt || /貸付|返済|ローン/.test(item.name))) {
-          row.appendChild(sel);
-        }
-      } else {
-        row.appendChild(sel);
-      }
+      sel.innerHTML = debtOptionsHtml(item.cat);
+      sel.value = (item.cat || "").startsWith("debt:") ? item.cat : "";
+      sel.addEventListener("change", () => {
+        if (sel.value) { item.cat = sel.value; return; }
+        const g = guessDeductionCategory(item.name);
+        item.cat = g.startsWith("debt:") ? REPAY_CAT : g;
+      });
+      row.appendChild(sel);
     }
     return row;
   }
@@ -377,15 +358,16 @@ function buildPreview() {
 // 保存
 // ===================================
 /**
- * 下書きを出入金に記録する
+ * 下書きを出入金に記録する（手取りを収入として1件）
  * @param {object} d - 下書き
  * @param {boolean} interactive - true：画面から（取り直しの確認を出す）／false：自動（同じ月があれば何もしない）
- * @returns {{status:"saved"|"exists"|"cancelled", title:string, count:number}}
+ * @returns {{status:"saved"|"exists"|"cancelled"|"empty", title:string, count:number}}
  */
 function saveCore(d, interactive) {
   const s = sums(d);
   const id = `${d.kind}-${d.date.slice(0, 7)}`;
   const title = titleOf({ ...d, month: d.month || d.date.slice(0, 7) });
+  if (s.net <= 0) return { status: "empty", title, count: 0 };
   const prev = payslips.find(p => p.id === id);
   let prevApplied = [];
   if (prev) {
@@ -399,39 +381,24 @@ function saveCore(d, interactive) {
   }
 
   const date = d.date;
-  const newRecords = [];
   const debtApplied = [...prevApplied];
   const map = loadMap();
-
-  if (d.mode === "net") {
-    newRecords.push({ date, amount: s.net, type: "income", category: INCOME_CAT, title: title + "（手取り）", payslipId: id });
-  } else {
-    newRecords.push({ date, amount: s.gross, type: "income", category: INCOME_CAT, title, payslipId: id });
-  }
+  // 出入金には手取りだけ（税金・保険料などの控除は支出にしない）
+  const newRecords = [{ date, amount: s.net, type: "income", category: INCOME_CAT, title, payslipId: id }];
 
   d.items.filter(i => i.sec === "ded").forEach(item => {
     const cat = item.cat || "tax/その他税・社会保障";
-    map[item.name] = cat;  // 次回のために覚える
-    if (cat === "skip") return;
-
-    if (cat.startsWith("debt:")) {
-      const debt = debts.find(x => "debt:" + x.id === cat);
-      if (debt && !prevApplied.some(a => a.debtId === debt.id)) {
-        const sp = splitPayment(debt, item.amount);
-        debt.balance = sp.newBalance;
-        debt.payments = debt.payments || [];
-        debt.payments.push({ date, amount: item.amount, interest: sp.interest, principal: sp.principal });
-        debt.lastPaidYm = date.slice(0, 7);
-        debtApplied.push({ debtId: debt.id, amount: item.amount });
-      }
-      if (d.mode !== "net") {
-        newRecords.push({ date, amount: item.amount, type: "expense", category: REPAY_CAT,
-          title: `${debt ? debt.name : item.name} 返済（給与天引き）`, payslipId: id });
-      }
-      return;
-    }
-    if (d.mode !== "net") {
-      newRecords.push({ date, amount: item.amount, type: "expense", category: cat, title: item.name, payslipId: id });
+    map[item.name] = cat;  // 次回のために覚える（年間の合計の分類にも使う）
+    if (!cat.startsWith("debt:")) return;
+    // 給与天引きの返済 → 返済管理の残高を減らす（取り直しのときは二重に減らさない）
+    const debt = debts.find(x => "debt:" + x.id === cat);
+    if (debt && !prevApplied.some(a => a.debtId === debt.id)) {
+      const sp = splitPayment(debt, item.amount);
+      debt.balance = sp.newBalance;
+      debt.payments = debt.payments || [];
+      debt.payments.push({ date, amount: item.amount, interest: sp.interest, principal: sp.principal });
+      debt.lastPaidYm = date.slice(0, 7);
+      debtApplied.push({ debtId: debt.id, amount: item.amount });
     }
   });
 
@@ -443,7 +410,7 @@ function saveCore(d, interactive) {
   const sumByCat = c => d.items.filter(i => i.sec === "ded" && i.cat === c).reduce((t, i) => t + i.amount, 0);
   payslips.push({
     id, kind: d.kind, date, title,
-    mode: d.mode,
+    mode: "net",
     gross: s.gross, ded: s.dedT, net: s.net,
     tax:    sumByCat("tax/所得税・住民税"),
     social: sumByCat("tax/健康保険") + sumByCat("tax/年金保険料"),
@@ -460,8 +427,7 @@ function saveCore(d, interactive) {
 /** 画面の「出入金に記録する」 */
 function saveDraft() {
   if (!draft.date) { alert("支給日を入力してください"); return; }
-  const s = sums();
-  if (s.gross <= 0 && s.net <= 0) { alert("金額がありません"); return; }
+  if (sums().net <= 0) { alert("手取り（差引支給額）が0円です。内訳の金額を確認してください。"); return; }
   const src = draft.source;
   const result = saveCore(draft, true);
   if (result.status !== "saved") return;
@@ -469,13 +435,13 @@ function saveDraft() {
   renderPayslipView();
   _onChanged();
   _resolvedHook?.(src, "saved");
-  showToast(`${result.title}を記録しました（${result.count}件）`);
+  showToast(`${result.title}を記録しました`);
 }
 
 /**
  * 確認なしで記録する（PC連携の「確認せずに記録」）
- * 控除のカテゴリは覚えているもの／推測、記録のしかたは前回と同じ。
- * 同じ月の明細がすでにあるときは何もしない。
+ * 手取りを収入として記録。借入への充当は前回選んだもの（覚えているもの）を使う。
+ * 同じ月の明細がすでにあるとき・手取りが0円のときは何もしない。
  */
 export function autoRecordPayslip(data) {
   const d = makeDraft(data);
@@ -490,7 +456,12 @@ export function autoRecordPayslip(data) {
 // ===================================
 function buildHistory() {
   const wrap = document.createElement("div");
-  if (payslips.length === 0) return wrap;
+  if (payslips.length === 0) {
+    wrap.className = "data-card";
+    wrap.innerHTML = `<div class="data-card-title">取り込んだ給与明細</div>
+      <p class="data-desc">まだありません。PCの「給与明細を入れる」フォルダにPDFを入れると、ここに貯まっていきます。</p>`;
+    return wrap;
+  }
 
   const years = [...new Set(payslips.map(p => p.date.slice(0, 4)))].sort().reverse();
   years.forEach(y => {
@@ -533,6 +504,42 @@ function buildHistory() {
     wrap.appendChild(card);
   });
   return wrap;
+}
+
+// ===================================
+// 以前「内訳ごと」で記録した明細を、収入（手取り）だけの記録に直す
+// ===================================
+function buildConvertNotice() {
+  const wrap = document.createElement("div");
+  const olds = payslips.filter(p => p.mode !== "net");
+  if (olds.length === 0) return wrap;
+  wrap.className = "data-card payslip-convert";
+  wrap.innerHTML = `
+    <p class="data-desc">税金・保険料などを支出として記録した明細が <b>${olds.length}件</b> あります。収入（手取り）だけの記録に直せます。</p>
+    <button class="btn-primary" id="payslipToNet">収入だけに直す</button>
+  `;
+  wrap.querySelector("#payslipToNet").addEventListener("click", () => {
+    const list = olds.map(p => "・" + p.title).join("\n");
+    if (!confirm(`${list}\n\n税金・保険料などの支出の記録を消して、収入を手取りの金額にします。よろしいですか？`)) return;
+    convertToNetOnly(olds);
+    renderPayslipView();
+    _onChanged();
+    showToast("収入だけの記録に直しました");
+  });
+  return wrap;
+}
+
+/** 控除の支出を消し、収入を手取りの金額にする（返済管理への充当はそのまま） */
+export function convertToNetOnly(list) {
+  list.forEach(p => {
+    setRecords(records.filter(r => !(r.payslipId === p.id && r.type === "expense")));
+    const inc = records.find(r => r.payslipId === p.id && r.type === "income");
+    if (inc) { inc.amount = p.net; inc.title = p.title; }
+    else records.push({ date: p.date, amount: p.net, type: "income", category: INCOME_CAT, title: p.title, payslipId: p.id });
+    p.mode = "net";
+  });
+  saveRecords();
+  savePayslips();
 }
 
 // ===================================

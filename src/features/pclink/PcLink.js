@@ -13,6 +13,7 @@ import { buildBackup, validateBackup, applyBackup } from "../settings/DataSettin
 import {
   normalizePayslip, openPayslipFromPc, autoRecordPayslip, onPayslipResolved,
 } from "../payslip/PayslipImport.js";
+import { payslips } from "../../store.js";
 
 const CFG_KEY   = "pcLink";       // {url, token, autoImport, autoSave, autoBackup}
 const STATE_KEY = "pcLinkState";  // {lastOkAt, lastBackupAt, lastError, errorsSeenAt, acked:[]}
@@ -141,6 +142,7 @@ export async function syncWithPc({ manual = false } = {}) {
       for (const it of [...pending]) {
         let result;
         try { result = autoRecordPayslip(normalizePayslip(it.payload)); } catch { continue; }
+        if (result.status === "empty") continue;   // 記録しなかったものは、お知らせから確認してもらう
         await ack(it.id);
         if (result.status === "saved") showToast(`${result.title}を自動で記録しました`);
       }
@@ -195,7 +197,7 @@ export function renderPcBanner() {
   if (!cfg) { el.style.display = "none"; return; }
 
   const st = getState();
-  const showPending = cfg.autoImport !== false && !cfg.autoSave && pending.length > 0;
+  const showPending = cfg.autoImport !== false && pending.length > 0;
   const newErrors = pcErrors.filter(e => !st.errorsSeenAt || String(e.at) > st.errorsSeenAt);
   if (!showPending && newErrors.length === 0) { el.style.display = "none"; return; }
   el.style.display = "";
@@ -233,7 +235,7 @@ export function renderPcLinkView() {
   if (!view) return;
   view.innerHTML = "";
   const cfg = getPcConfig();
-  if (!cfg) { view.appendChild(buildSetupCard()); return; }
+  if (!cfg) { view.appendChild(buildSetupCard()); view.appendChild(buildHistoryLink()); return; }
 
   const st = getState();
   const card = document.createElement("div");
@@ -251,7 +253,7 @@ export function renderPcLinkView() {
   view.appendChild(card);
 
   // 受け取り待ちの明細
-  if (pending.length && !cfg.autoSave) {
+  if (pending.length) {
     const box = document.createElement("div");
     box.className = "data-card";
     box.innerHTML = `<div class="data-card-title">📄 届いている給与明細</div>`;
@@ -282,7 +284,7 @@ export function renderPcLinkView() {
   list.className = "visibility-list pc-toggles";
   const toggles = [
     { key: "autoImport", icon: "📄", label: "給与明細を自動で受け取る", sub: "PCの「給与明細を入れる」フォルダに入れたPDF" },
-    { key: "autoSave",   icon: "⚡", label: "確認せずに記録する", sub: "カテゴリは前回選んだもの、記録のしかたは前回と同じ", def: false },
+    { key: "autoSave",   icon: "⚡", label: "確認せずに記録する", sub: "手取りを収入として、そのまま記録します", def: false },
     { key: "autoBackup", icon: "💾", label: "毎日PCにバックアップ", sub: `前回：${fmtTime(st.lastBackupAt)}` },
   ];
   toggles.forEach(t => {
@@ -301,6 +303,7 @@ export function renderPcLinkView() {
     list.appendChild(li);
   });
   view.appendChild(list);
+  view.appendChild(buildHistoryLink());
 
   // ボタン
   const btns = document.createElement("div");
@@ -324,6 +327,23 @@ export function renderPcLinkView() {
     showToast("PC連携を解除しました");
   });
   view.appendChild(btns);
+}
+
+/** 「取り込んだ給与明細」の行（年ごとの合計・取り消し・コードでの取り込みは、この先の画面） */
+function buildHistoryLink() {
+  const olds = payslips.filter(p => p.mode !== "net").length;
+  const sub = olds ? `収入だけの記録に直せる明細が${olds}件あります`
+    : payslips.length ? `${payslips.length}件（年ごとの合計も見られます）` : "まだありません";
+  const ul = document.createElement("ul");
+  ul.className = "settings-menu pc-hist-menu";
+  ul.innerHTML = `
+    <li class="settings-menu-item" id="pcHistRow">
+      <span class="settings-menu-icon">📄</span>
+      <span class="settings-menu-label">取り込んだ給与明細<small class="pc-hist-sub${olds ? " is-warn" : ""}">${escapeHtml(sub)}</small></span>
+      <span class="settings-menu-arrow">›</span>
+    </li>`;
+  ul.querySelector("#pcHistRow").addEventListener("click", () => navigate("payslip"));
+  return ul;
 }
 
 function buildSetupCard() {

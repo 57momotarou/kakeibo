@@ -23,7 +23,8 @@
   <link rel="stylesheet" href="./src/styles/components.css">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon.png">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <!-- viewport-fit=cover：iPhoneの画面下のバー（ホームバー）の高さを env(safe-area-inset-bottom) で取れるようにする -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 </head>
 <body>
 
@@ -232,11 +233,6 @@
         <span class="settings-menu-label">くり返し入力（固定費）</span>
         <span class="settings-menu-arrow">›</span>
       </li>
-      <li class="settings-menu-item" id="goPayslip">
-        <span class="settings-menu-icon">📄</span>
-        <span class="settings-menu-label">給与明細の取り込み</span>
-        <span class="settings-menu-arrow">›</span>
-      </li>
       <li class="settings-menu-item" id="goPcLink">
         <span class="settings-menu-icon">💻</span>
         <span class="settings-menu-label">PC連携</span>
@@ -396,7 +392,7 @@
     </div>
   </div>
 
-  <!-- 給与明細の取り込み（PCの kyuyo_reader で作ったコードを読み込む） -->
+  <!-- 給与明細（PCから届いた明細の確認・取り込み履歴。PC連携画面から開く） -->
   <div id="payslipView" class="view"></div>
 
   <!-- PC連携（Tailscale経由で自分のPCとつなぐ） -->
