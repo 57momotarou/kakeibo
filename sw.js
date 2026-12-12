@@ -1,9 +1,9 @@
 const PREFIX='yohaku:'+self.registration.scope+':';
-const CACHE=PREFIX+'1-0-0-rc-29';
+const CACHE=PREFIX+'1-0-0-rc-30';
 const FILES=['./index.html','./manifest.json','./icon-192.png','./icon-512.png'];
 const app=new URL('./index.html',self.registration.scope).href;
 const root=new URL('./',self.registration.scope).href;
-const version='<meta name="yohaku-version" content="1.0.0-rc.29">';
+const version='<meta name="yohaku-version" content="1.0.0-rc.30">';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const requests=FILES.map(f=>new Request(new URL(f,self.registration.scope),{cache:'reload'}));
  const responses=await Promise.all(requests.map(r=>fetch(r)));
@@ -14,7 +14,7 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method==='POST'&&e.request.url===shareAction50){e.respondWith(receiveShare50(e.request));return;}if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;
  const u=new URL(e.request.url);u.search='';u.hash='';
- if(e.request.mode==='navigate'&&(u.href===app||u.href===root)){e.respondWith((async()=>{const c=await caches.open(CACHE);if(new URL(e.request.url).searchParams.has('share'))return (await c.match(app))||Response.error();const ac=new AbortController();const timer=setTimeout(()=>ac.abort(),4500);try{const r=await fetch(e.request,{cache:'no-cache',signal:ac.signal});if(!r.ok||r.redirected||!r.headers.get('content-type')?.includes('text/html'))return (await c.match(app))||r;const text=await r.clone().text();if(text.includes(version))await c.put(app,r.clone());else if(!/<title>余白 YOHAKU 1\.0\.0(?:-rc\.\d+)?<\/title>/.test(text))return (await c.match(app))||r;return r;}catch{return (await c.match(app))||Response.error();}finally{clearTimeout(timer);}})());return;}
+ if(e.request.mode==='navigate'&&(u.href===app||u.href===root)){e.respondWith((async()=>{const c=await caches.open(CACHE);if(new URL(e.request.url).searchParams.has('share'))return (await c.match(app))||Response.error();const ac=new AbortController();const timer=setTimeout(()=>ac.abort(),4500);try{const r=await fetch(e.request,{cache:'no-cache',signal:ac.signal});if(!r.ok||r.redirected||!r.headers.get('content-type')?.includes('text/html'))return (await c.match(app))||r;const text=await r.clone().text();if(text.includes(version))await c.put(app,r.clone());else if(!(/<title>YOHAKU<\/title>/.test(text)&&/<meta name="yohaku-version" content="1\.0\.0(?:-rc\.\d+)?">/.test(text))&&!/<title>余白 YOHAKU 1\.0\.0(?:-rc\.\d+)?<\/title>/.test(text))return (await c.match(app))||r;return r;}catch{return (await c.match(app))||Response.error();}finally{clearTimeout(timer);}})());return;}
  if(!FILES.some(f=>new URL(f,self.registration.scope).href===e.request.url))return;
  e.respondWith(caches.open(CACHE).then(c=>c.match(e.request)).then(r=>r||fetch(e.request)));
 });
