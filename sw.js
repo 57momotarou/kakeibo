@@ -1,9 +1,9 @@
 const PREFIX='yohaku:'+self.registration.scope+':';
-const CACHE=PREFIX+'1-0-0-rc-28';
+const CACHE=PREFIX+'1-0-0-rc-29';
 const FILES=['./index.html','./manifest.json','./icon-192.png','./icon-512.png'];
 const app=new URL('./index.html',self.registration.scope).href;
 const root=new URL('./',self.registration.scope).href;
-const version='<title>余白 YOHAKU 1.0.0-rc.28</title>';
+const version='<meta name="yohaku-version" content="1.0.0-rc.29">';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const requests=FILES.map(f=>new Request(new URL(f,self.registration.scope),{cache:'reload'}));
  const responses=await Promise.all(requests.map(r=>fetch(r)));
@@ -31,4 +31,4 @@ async function receiveShare50(req){
 self.addEventListener('message',e=>{const port=e.ports?.[0];if(!port||e.data?.type!=='yohaku-share-claim')return;let text=null;try{const u=new URL(e.source.url);const ticket=e.data.ticket;if(u.origin!==self.location.origin||(u.pathname!==new URL(app).pathname&&u.pathname!==new URL(root).pathname))return;if(share50&&Date.now()<=share50.expires&&ticket===share50.ticket){text=share50.text;share50=null;}else if(share50&&Date.now()>share50.expires)share50=null;}catch{}finally{port.postMessage({text});}});
 
 // Optional background Web Push: fixed generic text, ignores any supplied payload.
-self.addEventListener('push',e=>e.waitUntil(self.registration.showNotification('余白',{body:'今日の家計簿・支払い予定を確認してください。',tag:'yohaku-daily',icon:new URL('./icon-192.png',self.registration.scope).href,data:{open:'payments'}})));
+self.addEventListener('push',e=>e.waitUntil(self.registration.showNotification('YOHAKU',{body:'今日の家計簿・支払い予定を確認してください。',tag:'yohaku-daily',icon:new URL('./icon-192.png',self.registration.scope).href,data:{open:'payments'}})));
