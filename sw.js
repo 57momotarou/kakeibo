@@ -1,5 +1,5 @@
 const PREFIX='yohaku:'+self.registration.scope+':';
-const CACHE=PREFIX+'1-0-0-rc-46';
+const CACHE=PREFIX+'1-0-0-rc-47';
 const FILES=['./index.html','./manifest.json','./icon-192.png','./icon-512.png'];
 const app=new URL('./index.html',self.registration.scope).href;
 const root=new URL('./',self.registration.scope).href;
