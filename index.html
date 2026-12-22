@@ -426,6 +426,7 @@ body.rc36-entry #add>.ui16-heading,body.rc36-entry #add>.ui16-tabs{display:none!
 #entryFlow37 button.entry37-header-btn{font-size:22px;line-height:1;background:var(--soft);color:var(--ink);height:42px;width:42px;padding:0;border-radius:10px;border:0}
 #entryFlow37 .entry37-sheet-body{min-height:0;flex:1;overflow-y:auto;overscroll-behavior:contain;padding:15px 17px calc(18px + env(safe-area-inset-bottom))}
 #entryFlow37 .entry37-page{min-width:0}
+#entryFlow37 .entry37-page[hidden]{display:none!important}
 #entryFlow37 .entry37-page.entry37-in{animation:entry37slide .22s cubic-bezier(.22,.7,.24,1)}
 #entryFlow37 .entry37-page.entry37-back{animation:entry37back .18s ease-out}
 @keyframes entry37slide{from{transform:translateX(20%);opacity:.65}to{transform:translateX(0);opacity:1}}
@@ -468,6 +469,9 @@ body.rc36-entry .entry37-mobile-only{display:none}
 @media(max-width:759px){
  body.rc36-entry main{box-sizing:border-box;max-width:100%;width:100%;padding:0!important;margin:0!important;min-height:100dvh}
  body.rc36-entry #add{max-width:none!important;width:100%;margin:0;min-height:100dvh;padding:0}
+ body.rc36-entry #add .rc36-record-panel{animation:entry37enter .22s ease-out}
+ @keyframes entry37enter{from{opacity:.7;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+ @media(prefers-reduced-motion:reduce){body.rc36-entry #add .rc36-record-panel{animation:none}}
  body.rc36-entry #add .rc36-record-panel{border:0;border-radius:0;margin:0;min-height:100dvh;padding:max(12px,env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
  body.rc36-entry.rc36-pad-open #add .rc36-record-panel{padding-bottom:calc(317px + env(safe-area-inset-bottom))}
  #add .rc36-toolbar{margin:0 0 12px;gap:3px}
@@ -2372,7 +2376,7 @@ function installEntryFlow37(entry){
  function paintPage(dir='in'){
    const p=stack.at(-1);if(!p)return;
    dialogTitle.textContent=p.title;
-   body.replaceChildren(p.el);body.scrollTop=p.scroll||0;p.el.classList.remove('entry37-in','entry37-back');void p.el.offsetWidth;p.el.classList.add(dir==='back'?'entry37-back':'entry37-in');
+   for(const child of body.children)child.hidden=child!==p.el;if(p.el.parentElement!==body)body.append(p.el);p.el.hidden=false;body.scrollTop=p.scroll||0;p.el.classList.remove('entry37-in','entry37-back');void p.el.offsetWidth;p.el.classList.add(dir==='back'?'entry37-back':'entry37-in');
    back.focus({preventScroll:true});
  }
  function pushPage(tt,el,cleanup){
@@ -2381,7 +2385,7 @@ function installEntryFlow37(entry){
    stack.push({title:tt,el,cleanup,scroll:0});paintPage();
  }
  function popPage(){
-   const p=stack.pop();if(p)p.cleanup?.();
+   const p=stack.pop();if(p){p.cleanup?.();p.el.remove();}
    if(stack.length){paintPage('back');return;}
    if(dialog.open)dialog.close();body.replaceChildren();sync();
    if(prevFocus?.isConnected&&prevFocus!==amount)prevFocus.focus({preventScroll:true});prevFocus=null;
@@ -2442,7 +2446,7 @@ function installEntryFlow37(entry){
    const p=E('div','entry37-page');p.append(receiptDetails18);receiptDetails18.classList.add('entry37-receipt');receiptDetails18.open=true;
    pushPage('レシート入力',p,()=>{receiptHome.after(receiptDetails18);receiptDetails18.classList.remove('entry37-receipt');receiptDetails18.open=false;});
  }
- receipt.onclick=openReceipt;
+ receipt.onclick=()=>{openReceipt();if(matchMedia('(pointer:coarse)').matches&&matchMedia('(max-width:759px)').matches)$('takePhoto18').click();};
  // Reuse the real account transfer form, preserving all input controls and account lists.
  const tf=$('transferForm'),tfHome=document.createComment('entry37 transfer position');tf.before(tfHome);
  const ta=$('transferAmount'),tfFrom=$('transferFrom'),tfTo=$('transferTo');
