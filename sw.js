@@ -1,9 +1,9 @@
 const PREFIX='yohaku:'+self.registration.scope+':';
-const CACHE=PREFIX+'1-0-0-rc-51';
+const CACHE=PREFIX+'1-0-0-rc-52';
 const FILES=['./index.html','./manifest.json','./icon-192.png','./icon-512.png'];
 const app=new URL('./index.html',self.registration.scope).href;
 const root=new URL('./',self.registration.scope).href;
-const version='<meta name="yohaku-version" content="1.0.0-rc.46">';
+const version='<meta name="yohaku-version" content="1.0.0-rc.52">';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const requests=FILES.map(f=>new Request(new URL(f,self.registration.scope),{cache:'reload'}));
  const responses=await Promise.all(requests.map(r=>fetch(r)));
