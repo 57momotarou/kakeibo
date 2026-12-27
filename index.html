@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' blob: data:; connect-src 'self' https://*.workers.dev https://accounts.google.com/gsi/ https://www.googleapis.com; frame-src https://accounts.google.com/gsi/; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f4f7f2"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>YOHAKU</title><meta name="yohaku-version" content="1.0.0-rc.60"><meta name="apple-mobile-web-app-title" content="YOHAKU"><meta name="application-name" content="YOHAKU"><meta name="apple-mobile-web-app-capable" content="yes"><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' blob: data:; connect-src 'self' https://*.workers.dev https://accounts.google.com/gsi/ https://www.googleapis.com; frame-src https://accounts.google.com/gsi/; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f4f7f2"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>YOHAKU</title><meta name="yohaku-version" content="1.0.0-rc.61"><meta name="apple-mobile-web-app-title" content="YOHAKU"><meta name="application-name" content="YOHAKU"><meta name="apple-mobile-web-app-capable" content="yes"><style>
 /* Avoid double-tap zoom while preserving pinch zoom and scrolling. */
 *{touch-action:manipulation;}
 :root{font-family:-apple-system,BlinkMacSystemFont,'Noto Sans',sans-serif;color:#22382e;background:#f4f7f2;--green:#246b54;--muted:#6e7c73;--line:#dce6de;--red:#b64b3d}*{box-sizing:border-box}body{margin:0}main{max-width:650px;margin:auto;padding:16px 16px 110px}header{display:flex;align-items:center;justify-content:space-between;margin:5px 0 20px}h1{font-size:25px;margin:0;letter-spacing:.08em}h1 small{font-size:10px;letter-spacing:.18em;color:var(--muted);display:block}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 9px}p{line-height:1.6;margin:8px 0}small,.muted{color:var(--muted);font-size:12px;line-height:1.6}.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}.hero{background:#234d3e;color:#fff;border:0;padding:22px}.hero .muted{color:#c7dcd0}.big{font-size:37px;font-weight:750;letter-spacing:-.04em;line-height:1.3}.hero .bad{color:#ffd1c6}.bad{color:var(--red)}.good{color:var(--green)}.warn{color:#8d591d}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:#eff4ef;padding:12px;border-radius:13px}.tile b{display:block;font-size:20px;margin-top:4px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:9px 0}.row>div:first-child{min-width:0;overflow-wrap:anywhere}.bar{height:8px;border-radius:8px;background:#e7ede8;overflow:hidden;margin:7px 0 12px}.bar i{display:block;background:#4d9c7e;height:100%;border-radius:8px}.bar i.over{background:#c85e4e}label{font-size:13px;font-weight:600;display:block;margin:12px 0 5px}input,select,textarea,button{font:inherit}input,select,textarea{width:100%;min-width:0;background:#f8faf8;border:1px solid #d7e1d8;padding:11px;border-radius:10px;color:#22382e;font-size:16px}textarea{min-height:95px;resize:vertical}input[type=checkbox]{width:auto}button{border:0;border-radius:11px;background:var(--green);color:white;padding:12px 16px;font-weight:650;cursor:pointer}button.secondary{background:#eaf1eb;color:#27533f}button.danger{background:#fbece8;color:var(--red)}button.small{padding:7px 10px;font-size:12px;white-space:nowrap}button.full{width:100%;margin-top:12px}nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:4}nav button{flex:1;max-width:130px;background:white;color:var(--muted);font-size:11px;padding:7px 1px}nav button span{display:block;font-size:20px;margin-bottom:3px}nav button.active{color:var(--green);background:#edf5ee}section[hidden]{display:none}.record{border-top:1px solid var(--line);padding:10px 0}.pill{font-size:11px;padding:4px 8px;background:#eaf1eb;border-radius:10px;color:#42604e}.notice{background:#fff4e5;border:1px solid #f0dfc6;padding:10px;border-radius:10px;color:#79511f;font-size:13px;margin:8px 0}.receipt{max-width:100%;max-height:180px;display:none;margin:10px auto;border-radius:10px}#toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#234d3e;color:white;padding:10px 16px;border-radius:12px;z-index:8;max-width:90%;display:none}details summary{font-weight:650;cursor:pointer}a{color:var(--green)}hr{border:0;border-top:1px solid var(--line)}.smalltext{font-size:13px}.stack{display:grid;gap:8px}.nowrap{white-space:nowrap}.hero button{background:#dcece2;color:#234d3e}.tabtitle{margin-top:6px}.hint{font-size:12px;color:#697a70}.checkline{display:flex;align-items:center;gap:8px;font-weight:400} @media(max-width:360px){.big{font-size:31px}.grid{gap:6px}.tile{padding:8px}}
@@ -879,7 +879,34 @@ input.yohaku-secret54{-webkit-text-security:disc}
  #entryFlow37 .receipt57[data-camera60="true"] .receipt59-controls .receipt59-shutter{width:48px;height:48px;min-height:48px}
  #entryFlow37 .receipt57[data-camera60="true"] .receipt59-controls button{min-height:40px;padding:4px}
 }
-</style></head><body class="vault-gated startup31-active"><div id="startup31" role="status" aria-label="YOHAKUを起動しています"><div class="start31-inner"><svg class="start31-logo" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="50" height="50" rx="11"/><path d="m17 42 11-11 8 6 12-15"/></svg><span class="start31-name">YOHAKU</span><span class="start31-line" aria-hidden="true"></span></div><span class="start31-foot">1.0.0 RC60</span></div><noscript><style>#startup31{display:none!important}body.startup31-active>#vaultGate{visibility:visible!important}</style><p style="padding:16px">JavaScriptを有効にするとYOHAKUを利用できます。保存データは削除しないでください。</p></noscript><div id="vaultGate"><div class="panel"><h1>YOHAKU</h1><h2 style="margin-top:18px">データを開く</h2><p id="vaultMessage" role="status">起動中…</p><form id="unlockForm" autocomplete="off" hidden><label for="unlockPass">パスフレーズ</label><input id="unlockPass" type="text" class="yohaku-secret54" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required><button id="unlockButton" class="full">ロックを解除</button></form><p class="hint">パスフレーズを忘れると暗号化データを復元できません。データ消去やブラウザの履歴削除は行わないでください。</p><details id="recovery33" hidden><summary>保存済みデータの救出</summary><p class="hint">端末に残っている保存データをコピーします。元のデータは変更しません。</p><button type="button" class="secondary full" id="recoverVault33" hidden>暗号化データを保存</button><button type="button" class="secondary full" id="recoverPlain33" hidden>旧形式のデータを保存</button><p id="recoverStatus33" role="status" class="hint"></p></details></div></div><main><header><h1>YOHAKU</h1><button id="headerLock" class="small secondary" hidden>ロック</button><input id="month" type="month" hidden aria-hidden="true" tabindex="-1"><div class="month20" role="group" aria-label="集計月の切り替え"><button type="button" id="monthPrev20" aria-label="前の集計月"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" id="monthOpen20" aria-label="集計月を選ぶ" aria-expanded="false" aria-controls="monthPanel20"><span id="monthLabel20">----</span></button><button type="button" id="monthNext20" aria-label="次の集計月"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div></header><div id="monthPanel20" class="panel monthPanel20" hidden role="group" aria-label="集計月を選ぶ"><div class="monthYear20"><button type="button" class="secondary" id="yearPrev20" aria-label="前年">‹</button><b id="monthYear20"></b><button type="button" class="secondary" id="yearNext20" aria-label="翌年">›</button></div><div id="monthGrid20" class="monthGrid20"></div><div class="monthBottom20"><button type="button" class="secondary" id="monthNow20">現在の集計期間</button><button type="button" class="secondary" id="monthClose20">閉じる</button></div><p class="hint" id="monthRange20"></p></div><div id="monthPast20" hidden class="monthPast20"><span id="monthPastLabel20"></span><button type="button" class="secondary" id="monthReturn20">現在に戻る</button></div><p id="saveIndicator" role="status"></p>
+</style><style>/* RC61: tall receipt guide, a continuation prompt and item-first transaction groups. */
+#entryFlow37 .receipt57[data-camera60="true"] .receipt59-guide{inset:0 16%;border:1px dashed #fff9;border-radius:0}
+#entryFlow37 .receipt57[data-camera60="true"] .receipt59-hint{bottom:8px;width:max-content;max-width:calc(100% - 20px);left:50%;right:auto;transform:translateX(-50%)}
+#entryFlow37 .receipt57[data-camera60="true"] .receipt59-controls{padding:8px 10px;gap:10px}
+#entryFlow37 .receipt57[data-camera60="true"]>.receipt60-manual{min-height:32px;padding:5px;font-size:11px}
+#entryFlow37 .receipt59-controls button[aria-pressed=true]{background:#d1ebde;color:#1b4030}
+#entryFlow37 .receipt61-more{position:absolute;inset:0;display:grid;place-items:center;background:#08151085;z-index:3;padding:16px}
+#entryFlow37 .receipt61-more[hidden]{display:none!important}
+#entryFlow37 .receipt61-more>div{background:var(--surface);color:var(--ink);border-radius:14px;padding:14px;max-width:380px;width:100%;box-shadow:0 6px 24px #0004}
+#entryFlow37 .receipt61-more h3{margin:0 0 5px;font-size:16px}
+#entryFlow37 .receipt61-more p{font-size:13px;margin:0 0 12px}
+#entryFlow37 .receipt61-more .receipt61-more-actions{display:flex;gap:8px}
+#entryFlow37 .receipt61-more button{min-height:44px;flex:1}
+#entryFlow37 .receipt57-photo[data-parts61="2"],#entryFlow37 .receipt57-photo[data-parts61="3"],#entryFlow37 .receipt57-photo[data-parts61="4"]{max-height:none;width:100%;height:auto}
+#ledger22 #ledgerList22 .ledger42-row.ledger61-receipt{display:block;padding:9px 12px!important;min-height:0;white-space:normal;text-align:left}
+#ledger22 .ledger61-head{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);padding:0 0 7px;border-bottom:1px solid var(--rc35-border)}
+#ledger22 .ledger61-head .ledger42-icon{width:25px;height:25px;min-width:25px}
+#ledger22 .ledger61-store{flex:1;min-width:0;overflow-wrap:anywhere}
+#ledger22 #ledgerList22 .ledger61-head strong{font-size:15px;color:var(--ink)}
+#ledger22 .ledger61-items{display:grid;gap:0;padding:2px 0 0 12px;margin-left:12px;border-left:2px solid var(--rc35-border)}
+#ledger22 .ledger61-item{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:34px;padding:5px 0;font-size:14px;line-height:1.3}
+#ledger22 .ledger61-item+.ledger61-item{border-top:1px solid var(--rc35-border)}
+#ledger22 .ledger61-item-name{flex:1;min-width:0;overflow-wrap:anywhere}
+#ledger22 .ledger61-item-price{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+#ledger22 .ledger61-foot{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted);padding:5px 0 0 26px}
+#detailBody32 .receipt61-detail-items{margin:14px 0;border-bottom:1px solid var(--rc35-border);padding-bottom:10px}
+#detailBody32 .receipt61-detail-items h3{margin:0 0 5px}
+</style></head><body class="vault-gated startup31-active"><div id="startup31" role="status" aria-label="YOHAKUを起動しています"><div class="start31-inner"><svg class="start31-logo" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="50" height="50" rx="11"/><path d="m17 42 11-11 8 6 12-15"/></svg><span class="start31-name">YOHAKU</span><span class="start31-line" aria-hidden="true"></span></div><span class="start31-foot">1.0.0 RC61</span></div><noscript><style>#startup31{display:none!important}body.startup31-active>#vaultGate{visibility:visible!important}</style><p style="padding:16px">JavaScriptを有効にするとYOHAKUを利用できます。保存データは削除しないでください。</p></noscript><div id="vaultGate"><div class="panel"><h1>YOHAKU</h1><h2 style="margin-top:18px">データを開く</h2><p id="vaultMessage" role="status">起動中…</p><form id="unlockForm" autocomplete="off" hidden><label for="unlockPass">パスフレーズ</label><input id="unlockPass" type="text" class="yohaku-secret54" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required><button id="unlockButton" class="full">ロックを解除</button></form><p class="hint">パスフレーズを忘れると暗号化データを復元できません。データ消去やブラウザの履歴削除は行わないでください。</p><details id="recovery33" hidden><summary>保存済みデータの救出</summary><p class="hint">端末に残っている保存データをコピーします。元のデータは変更しません。</p><button type="button" class="secondary full" id="recoverVault33" hidden>暗号化データを保存</button><button type="button" class="secondary full" id="recoverPlain33" hidden>旧形式のデータを保存</button><p id="recoverStatus33" role="status" class="hint"></p></details></div></div><main><header><h1>YOHAKU</h1><button id="headerLock" class="small secondary" hidden>ロック</button><input id="month" type="month" hidden aria-hidden="true" tabindex="-1"><div class="month20" role="group" aria-label="集計月の切り替え"><button type="button" id="monthPrev20" aria-label="前の集計月"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" id="monthOpen20" aria-label="集計月を選ぶ" aria-expanded="false" aria-controls="monthPanel20"><span id="monthLabel20">----</span></button><button type="button" id="monthNext20" aria-label="次の集計月"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div></header><div id="monthPanel20" class="panel monthPanel20" hidden role="group" aria-label="集計月を選ぶ"><div class="monthYear20"><button type="button" class="secondary" id="yearPrev20" aria-label="前年">‹</button><b id="monthYear20"></b><button type="button" class="secondary" id="yearNext20" aria-label="翌年">›</button></div><div id="monthGrid20" class="monthGrid20"></div><div class="monthBottom20"><button type="button" class="secondary" id="monthNow20">現在の集計期間</button><button type="button" class="secondary" id="monthClose20">閉じる</button></div><p class="hint" id="monthRange20"></p></div><div id="monthPast20" hidden class="monthPast20"><span id="monthPastLabel20"></span><button type="button" class="secondary" id="monthReturn20">現在に戻る</button></div><p id="saveIndicator" role="status"></p>
 <section id="home"><div class="panel"><h2>直近の支払いリマインダー</h2><div id="reminderList"></div><button id="reminderExport" class="secondary full">支払予定をカレンダーに書き出す（.ics）</button><p class="hint">今後90日間の未精算の支払予定を出力。予定名・金額は含めません。1日前の通知を指定しますが、カレンダーアプリの取り込み・通知設定に依存します。再取り込みによる重複に注意。</p></div><div class="panel"><div class="row"><div><b>Gemini 家計アシスタント</b><div class="hint">任意・外部送信は確認制</div></div><button class="small secondary" data-go="ai">AIを開く</button></div></div><div class="panel hero"><div class="muted">今月あと使える予算</div><div class="big" id="remaining">¥0</div><div id="daily" class="muted"></div><div class="v3note" id="safeCashHome" style="margin-top:10px"></div><div class="row"><span class="muted" id="budgetNote"></span><button class="small" data-go="shop">買い物判定</button></div></div><div class="panel"><div class="grid"><div class="tile"><small>月の手取り・収入予定</small><b id="incomeShow"></b><small id="actualIncome"></small></div><div class="tile"><small>固定費・返済・積立</small><b id="fixedShow"></b></div><div class="tile"><small>変動費 使用済み</small><b id="spentShow"></b></div><div class="tile"><small>現金残高の予測最低値</small><b id="cashShow"></b></div></div><p class="hint">予測は現在の残高と登録済みの予定のみ。予算と口座残高は別管理。</p></div><div class="panel"><h2>カテゴリ別の使いすぎ</h2><div id="budgetWarnings"></div><div id="categories"></div><button class="secondary full" data-go="settings">予算を変更</button></div><div class="panel"><h2>口座とカレンダー</h2><div id="homeAccounts"></div><div class="sectionlinks"><button class="secondary" data-go="accounts">口座管理</button><button class="secondary" data-go="calendar">カレンダー</button></div></div><div class="panel"><h2>最近の支出</h2><div id="recent"></div><button class="secondary full" data-go="add">＋ 支出を記録</button></div></section>
 <section id="add" hidden><div class="panel"><h2>支出を記録</h2><details><summary>レシート・注文メールから入力</summary><p class="hint">iPhoneの写真アプリのテキスト認識表示で文字をコピーし、下に貼り付け。写真は外部送信・保存しません。端末の文字認識に対応しない場合は、写真アプリ等の認識結果を貼り付けてください。</p><label>レシート写真（任意）</label><input id="photo" type="file" accept="image/*"><img id="preview" class="receipt" alt="レシートプレビュー"><label>認識済みテキスト</label><textarea id="receiptText" placeholder="合計 ¥1,280 など"></textarea><button id="parseReceipt" class="secondary full">金額・日付の候補を入力</button><button id="localOCR" type="button" class="secondary full">写真の文字を読み取る（対応端末のみ）</button><div id="receiptItems"></div><p class="hint">商品名・数量・単価を確認・編集してください。商品内訳は合計支出に含まれ、別支出として加算しません。</p><div id="itemEditor"></div><button id="addItem" class="small secondary" type="button">＋ 商品を追加</button><p id="itemTotal" class="hint"></p><p class="hint" id="parseNote">自動入力された値は必ず原本と照合してください。</p></details><form id="expenseForm"><label>記録の種類</label><select id="entryKind"><option value="out">支出</option><option value="in">収入</option></select><label>店名・商品名</label><input id="expenseName" required placeholder="例：スーパー、Amazon"><div class="grid"><div><label>金額（円）</label><input id="expenseAmount" type="number" min="1" max="999999999" step="1" required inputmode="numeric"></div><div><label>購入日</label><input id="expenseDate" type="date" required></div></div><label>カテゴリ</label><select id="expenseCategory"></select><label>利用口座・カード（任意）</label><select id="expenseAccount"></select><label>支払方法</label><select id="expenseMethod"><option value="cash">現金・デビット</option><option value="card">カード一括</option><option value="other">その他・記録のみ</option></select><div id="expenseDueWrap" hidden><label>カード引き落とし日</label><input id="expenseDue" type="date"><button type="button" id="dueSuggest" class="secondary small" style="margin-top:8px">カード設定から引落日候補を入力</button><p class="hint">支払い予定を自動登録。既に登録済みの請求と重複する場合は記録のみを選択。</p></div><label class="checkline" id="cashCheckWrap"><input type="checkbox" id="cashUpdate" checked> 指定口座の残高に反映</label><button class="full" type="submit">収支を保存</button></form></div><div class="panel"><button type="button" class="secondary full" data-go="ledger22">期間内の収支明細を見る</button><div id="incomeHistory" hidden></div><div id="allExpenses" hidden></div></div></section>
 <section id="shop" hidden><div class="panel"><h2>買っても大丈夫？</h2><p class="muted">購入前に予算と資金繰りを確認。<span id="modeLabel"></span> <button class="small secondary" data-go="settings">判定設定</button></p><label>商品名（任意）</label><input id="shopName" placeholder="例：Amazonで見つけた商品"><label>送料込みの金額（円）</label><input type="number" id="shopPrice" min="1" step="1" inputmode="numeric" placeholder="5980"><label>カテゴリ</label><select id="shopCategory"></select><label>支払方法</label><select id="shopMethod"><option value="cash">現金・デビット</option><option value="card">カード一括</option><option value="split">分割・リボ（要個別確認）</option></select><div id="shopDueWrap" hidden><label>引き落とし日</label><input id="shopDue" type="date"></div><label>商品URL（任意）</label><input id="shopURL" type="url" placeholder="https://…"><button id="wishAdd" class="secondary full">欲しいものに保存</button><div id="shopCheckWrap" class="notice" style="margin-top:12px"><label style="display:flex;align-items:flex-start;gap:8px"><input id="shopConfirmed" type="checkbox" style="width:auto;flex:none"> <span id="shopConfirmText">必要な入出金予定を確認しました</span></label><p class="hint">固定費・生活費・返済・学費・積立は支払予定に登録してください。未登録なら安全とは判定しません。</p></div><div id="shopResult" class="tile" style="margin-top:16px"></div><button class="full" id="shopRegister">購入を支出として記録</button><p class="hint">判定は保証ではありません。未登録の請求・生活費・手数料は含まれません。</p></div><div class="panel"><h2>欲しいものリスト</h2><div id="wishes"></div></div></section>
@@ -1131,6 +1158,16 @@ const aiKey=key+':aiEndpoint';let aiResultValue=null,aiResultTask=null,aiImageUR
 try{$('aiEndpoint').value=localStorage.getItem(aiKey)||''}catch{}
 function aiURL(){if(Trial38)throw Error('練習モードでは家計データをAIに送信しません。');return cleanEndpoint48($('aiEndpoint').value);}
 function connectionURL54(){return cleanEndpoint48($('aiEndpoint').value);}
+// This opt-in is specific to receipt images, the configured endpoint and this device. No credentials or photos stored here.
+const receiptConsentKey61=key+':receipt-send-consent-v1';let receiptConsentMemory61='',receiptConsentRevoked61=false;
+function receiptAllowed61(endpoint){
+ if(!endpoint||Trial38||receiptConsentRevoked61)return false;
+ try{return localStorage.getItem(receiptConsentKey61)===endpoint||receiptConsentMemory61===endpoint;}catch{return receiptConsentMemory61===endpoint;}
+}
+function receiptGrant61(endpoint){receiptConsentRevoked61=false;receiptConsentMemory61=endpoint;try{localStorage.setItem(receiptConsentKey61,endpoint);}catch{}}
+function receiptRevoke61(){receiptConsentRevoked61=true;receiptConsentMemory61='';try{localStorage.removeItem(receiptConsentKey61);return true;}catch{return false;}}
+function receiptCurrentAllowed61(){try{return receiptAllowed61(aiURL());}catch{return false;}}
+
 const credKey17=key+':ai-credential17',credDeviceFlag48=key+':ai-device48-saved',credDeviceDB48=key+':ai-device48';
 let credBusy17=false,credEndpoint17='',credRevision17=0;
 function credStatus17(t){$('aiRememberStatus17').textContent=t;}
@@ -1246,7 +1283,8 @@ function aiClearResult(){aiResultValue=null;aiResultTask=null;$('aiResultPanel')
 function aiResetConsent(){$('aiConsent').checked=false;aiRevision37++;if(aiResultValue!==null){aiClearResult();$('aiStatus').textContent='入力が変更されました。もう一度解析してください。';}}
 let aiPhoto33=null,aiPhotoEpoch33=0;
 function aiClearImage(){aiPhotoEpoch33++;aiPhoto33=null;$('aiPhotoStatus33').textContent='';if(aiImageURL)URL.revokeObjectURL(aiImageURL);aiImageURL=null;$('aiImage').value='';$('aiImagePreview').removeAttribute('src');$('aiImagePreview').hidden=true;}
-$('aiClear').onclick=async()=>{if(aiBusy||credBusy17)return;credInputBusy48(true);credRevision17++;try{await credRemove17();localStorage.removeItem(aiKey);$('aiRemember17').checked=true;$('aiEndpoint').value='';endpointText18='';$('aiToken').value='';$('aiText').value='';aiClearImage();aiClearResult();aiResetConsent();$('aiStatus').textContent='接続を解除しました。';credStatus17('保存済みトークンを削除しました。');markConnectionSaved54();}catch{credStatus17('保存済み接続情報を削除できませんでした。再試行してください。');}finally{credInputBusy48(false);}};
+$('aiClear').onclick=async()=>{if(aiBusy||credBusy17)return;credInputBusy48(true);credRevision17++;try{await credRemove17();receiptRevoke61();localStorage.removeItem(aiKey);$('aiRemember17').checked=true;$('aiEndpoint').value='';endpointText18='';$('aiToken').value='';$('aiText').value='';aiClearImage();aiClearResult();aiResetConsent();$('aiStatus').textContent='接続を解除しました。';credStatus17('保存済みトークンを削除しました。');markConnectionSaved54();}catch{credStatus17('保存済み接続情報を削除できませんでした。再試行してください。');}finally{credInputBusy48(false);}};
+$('aiClear').insertAdjacentHTML('afterend','<button id="receiptConsentReset61" type="button" class="secondary full">レシートの送信許可をリセット</button>');$('receiptConsentReset61').onclick=()=>{toast(receiptRevoke61()?'次回のレシート読み取り時に送信確認を表示します。':'この起動中の送信許可を解除しました。端末への反映は確認できません。');};
 function aiControls(){const t=$('aiTask').value;$('aiImageWrap').hidden=t!=='receipt';$('aiSummary').hidden=!['report','debt','shop','chat'].includes(t);if($('aiImageWrap').hidden)aiClearImage();aiResetConsent();aiClearResult();}
 $('aiTask').onchange=()=>{$('aiText').value='';aiControls();};
 for(const id of ['aiText','aiEndpoint','aiToken'])$(id).addEventListener('input',aiResetConsent);
@@ -1557,7 +1595,7 @@ $('orderApply14').onclick=()=>{if(!orderDraft14||!$('orderConfirm14').checked)re
 
 
 // Ver.15: deployment diagnostics; no financial records are transmitted or modified.
-$('settings').insertAdjacentHTML('afterbegin',`<div class="panel" id="health15"><h2>アプリ情報・動作確認</h2><div class="row"><span>現在のバージョン</span><b>1.0.0-rc.60</b></div><div id="healthRows15" aria-live="polite"></div><button class="secondary full" id="healthCheck15">端末の動作確認</button><button class="secondary full" id="updateCheck15">アプリの更新を確認</button><p class="hint" id="healthMessage15" role="status">家計データは変更・送信しません。更新時はバックアップを保存し、入力を完了してからアプリを閉じて開き直してください。</p></div>`);
+$('settings').insertAdjacentHTML('afterbegin',`<div class="panel" id="health15"><h2>アプリ情報・動作確認</h2><div class="row"><span>現在のバージョン</span><b>1.0.0-rc.61</b></div><div id="healthRows15" aria-live="polite"></div><button class="secondary full" id="healthCheck15">端末の動作確認</button><button class="secondary full" id="updateCheck15">アプリの更新を確認</button><p class="hint" id="healthMessage15" role="status">家計データは変更・送信しません。更新時はバックアップを保存し、入力を完了してからアプリを閉じて開き直してください。</p></div>`);
 let registration15=null, swError15=false, updateBusy15=false;
 function health15(probe=false){
  const rows=[];const add=(a,b)=>rows.push([a,b]);
@@ -1814,7 +1852,13 @@ function totals22(rows){let income=0,expense=0;for(const r of rows){if(r.k==='in
 function summary22(rows,home=false,all=false){const {income,expense,net}=totals22(rows);return `<div class="ledger22-top"><small>${home?'記録上の収支':all?'全期間の収支':'期間の収支'}</small><b class="${net<0?'bad':net>0?'good':''}">${signed22(net)}</b></div><div class="ledger22-split"><div><small>収入</small><b class="good">${yen(income)}</b></div><div><small>支出</small><b>${yen(expense)}</b></div></div><small class="ledger22-range">${all?'全期間':esc(monthRangeText20(selected))} · ${rows.length}件</small>`;}
 function ledgerDate42(day){if(!/^\d{4}-\d{2}-\d{2}$/.test(day))return day;const [y,m,d]=day.split('-').map(Number);return y+'年'+m+'月'+d+'日（'+'日月火水木金土'[new Date(y,m-1,d).getDay()]+'）';}
 function ledgerIcon42(r){const icons={'食費・外食':['food','food'],'日用品':['daily','daily'],'ネットショッピング':['shop','shop'],'趣味・ゲーム':['fun','fun'],'交通':['transit','transit'],'衣服・美容':['clothes','clothes'],'医療':['medical','medical']};const [icon,color]=r.k==='in'?['income','income']:(Object.hasOwn(icons,r.x.category)?icons[r.x.category]:['misc','misc']);return '<span class="ledger42-icon ledger42-'+color+'" aria-hidden="true">'+icon16(icon)+'</span>';}
-function row22(r,home=false){const {x,k}=r;if(!home&&active==='ledger22'){const name=x.name||x.detailTag||x.category||'未分類';const part=category24&&k==='out'?`<small>${esc(category24)} 分 ${yen(categoryParts10(x).filter(p=>(p.category||'未分類')===category24).reduce((n,p)=>n+p.amount,0))}</small>`:'';return `<button class="ui21-recent ledger22-row ledger42-row" type="button" data-act="${k==='in'?'editIncome10':'editExpense10'}" data-id="${esc(x.id)}">${ledgerIcon42(r)}<span class="ledger42-main"><b>${esc(name)}</b>${part}</span><strong class="${k==='in'?'good':''}">${k==='in'?'+':'−'}${yen(x.amount)}</strong></button>`;}const account=acc(x.accountId),sub=[home?x.date.slice(5).replace('-','/'):null,x.category,subName45(x.category,x.detailTag),account?.name,x.fixed26===true?'固定費':null,x.cardImport28?'カードCSV':null].filter(Boolean).map(esc).join(' · ');return `<button class="ui21-recent ledger22-row" type="button" data-act="${k==='in'?'editIncome10':'editExpense10'}" data-id="${esc(x.id)}"><span><b>${esc(x.name)}</b><small>${sub||'未分類'}</small>${!home&&category24&&k==='out'?`<small>${esc(category24)} 分 ${yen(categoryParts10(x).filter(p=>(p.category||'未分類')===category24).reduce((n,p)=>n+p.amount,0))}</small>`:''}</span><strong class="${k==='in'?'good':''}">${k==='in'?'+':'−'}${yen(x.amount)}</strong><span aria-hidden="true">›</span></button>`;}
+function receiptLedgerHTML61(r){
+ const x=r.x,items=x.items,store=x.name||x.category||'店舗未指定',qty=items.reduce((n,i)=>n+i.qty,0);
+ const part=category24?'<span>'+esc(category24)+' 分 '+yen(categoryParts10(x).filter(p=>(p.category||'未分類')===category24).reduce((n,p)=>n+p.amount,0))+'</span>':'';
+ const adjustment=x.receipt9&&(x.receipt9.tax||x.receipt9.discount||x.receipt9.diff);
+ return `<button class="ui21-recent ledger22-row ledger42-row ledger61-receipt" type="button" data-act="editExpense10" data-id="${esc(x.id)}"><span class="ledger61-head">${ledgerIcon42(r)}<span class="ledger61-store">${esc(store)}</span><strong>−${yen(x.amount)}</strong></span><span class="ledger61-items">${items.map(i=>`<span class="ledger61-item"><span class="ledger61-item-name">${esc(i.name)}${i.qty!==1?' × '+esc(i.qty):''}</span><span class="ledger61-item-price">${yen(i.qty*i.unit)}</span></span>`).join('')}</span><span class="ledger61-foot"><span>1回の買い物 · ${items.length}品・${qty}点${adjustment?' · 調整あり':''}</span>${part}<span>${x.receipt9?.taxIncluded58===true?'税込':'税込未確認'}</span></span></button>`;
+}
+function row22(r,home=false){const {x,k}=r;if(!home&&active==='ledger22'){if(k==='out'&&Array.isArray(x.items)&&x.items.length)return receiptLedgerHTML61(r);const name=x.name||x.detailTag||x.category||'未分類';const part=category24&&k==='out'?`<small>${esc(category24)} 分 ${yen(categoryParts10(x).filter(p=>(p.category||'未分類')===category24).reduce((n,p)=>n+p.amount,0))}</small>`:'';return `<button class="ui21-recent ledger22-row ledger42-row" type="button" data-act="${k==='in'?'editIncome10':'editExpense10'}" data-id="${esc(x.id)}">${ledgerIcon42(r)}<span class="ledger42-main"><b>${esc(name)}</b>${part}</span><strong class="${k==='in'?'good':''}">${k==='in'?'+':'−'}${yen(x.amount)}</strong></button>`;}const account=acc(x.accountId),sub=[home?x.date.slice(5).replace('-','/'):null,x.category,subName45(x.category,x.detailTag),account?.name,x.fixed26===true?'固定費':null,x.cardImport28?'カードCSV':null].filter(Boolean).map(esc).join(' · ');return `<button class="ui21-recent ledger22-row" type="button" data-act="${k==='in'?'editIncome10':'editExpense10'}" data-id="${esc(x.id)}"><span><b>${esc(x.name)}</b><small>${sub||'未分類'}</small>${!home&&category24&&k==='out'?`<small>${esc(category24)} 分 ${yen(categoryParts10(x).filter(p=>(p.category||'未分類')===category24).reduce((n,p)=>n+p.amount,0))}</small>`:''}</span><strong class="${k==='in'?'good':''}">${k==='in'?'+':'−'}${yen(x.amount)}</strong><span aria-hidden="true">›</span></button>`;}
 function ledgerRender22(){if(lastPeriod22!==selected){lastPeriod22=selected;limit22=50;$('ledgerFrom25').value='';$('ledgerTo25').value='';}const all=$('ledgerAll43')?.checked;const rows=all?[...data.expenses.map(x=>({x,k:'out'})),...data.incomes.map(x=>({x,k:'in'}))].sort((a,b)=>b.x.date.localeCompare(a.x.date)||b.x.id.localeCompare(a.x.id)):ledgerRows22();$('ledgerSummary22').innerHTML=summary22(rows,false,all);const q=$('ledgerSearch22').value.normalize('NFKC').toLowerCase().trim();const filtered=rows.filter(({x,k})=>filterMatch25(x)&&(kind22==='all'||k===kind22)&&(!category24||(k==='out'&&categoryParts10(x).some(p=>(p.category||'未分類')===category24&&p.amount>0)))&&(!q||[x.name,x.category,subName45(x.category,x.detailTag),acc(x.accountId)?.name,x.sourceAccount,x.date,String(x.amount),yen(x.amount),...(x.items||[]).flatMap(i=>[i.name,i.category10])].filter(Boolean).join(' ').normalize('NFKC').toLowerCase().includes(q)));limit22=Math.min(limit22,Math.max(50,Math.ceil(filtered.length/50)*50));const view=filtered.slice(limit22-50,limit22),days=new Map();for(const {x,k} of filtered){const d=days.get(x.date)||{income:0,expense:0};d[k==='in'?'income':'expense']+=x.amount;days.set(x.date,d);}let day='',html='';for(const r of view){if(r.x.date!==day){day=r.x.date;const totals=days.get(day);html+=`<div class="ledger22-day day27"><span>${esc(ledgerDate42(day))}</span><span class="day27amount">${totals.income?`<small class="good">+${yen(totals.income)}</small>`:''}${totals.expense?`<small>−${yen(totals.expense)}</small>`:''}</span></div>`;}html+=row22(r);}$('ledgerList22').innerHTML=html||'<p class="muted ledger22-empty">該当する明細はありません。</p>';$('ledgerCount22').textContent=`${filtered.length}件${filtered.length>50?'（'+(limit22-49)+'〜'+Math.min(limit22,filtered.length)+'件）':''}`;$('ledgerMore22').hidden=filtered.length<=limit22;if($('ledgerPrev44')){$('ledgerPrev44').hidden=limit22<=50;bulkPage44(view);}updateLedger24(filtered);filteredSummary25(filtered);for(const b of $('ledger22').querySelectorAll('[data-kind22]'))b.setAttribute('aria-pressed',String(b.dataset.kind22===kind22));}
 $('ledger22').querySelector('.ledger22-filter').onclick=e=>{const b=e.target.closest('[data-kind22]');if(b){kind22=b.dataset.kind22;if(kind22!=='out')category24='';limit22=50;ledgerRender22();}};$('ledgerSearch22').oninput=()=>{limit22=50;ledgerRender22();};$('ledgerMore22').onclick=()=>{limit22+=50;ledgerRender22();};
 // Home prioritizes actual recorded cash activity, not budget projections.
@@ -2007,7 +2051,7 @@ const reviewList30=['記帳・編集・削除','明細・カテゴリ集計','�
 $('health15').insertAdjacentHTML('afterend',`<div class="panel" data-ui16-panel="app"><h2>利用できる範囲</h2><p class="hint">家計簿は単独で利用できます。AI・Google Driveは任意で、実接続の確認が必要です。</p><details><summary>未対応の機能</summary><p class="hint">残高・カード請求を含む競合の自動統合、バックグラウンドプッシュ通知は未対応です。起動中の自動送受信・限定的な統合は試験機能。OS共有は対応PWAのみ、iPhoneはショートカット経由。通知はカレンダー出力・起動中通知を利用できます。商品URL取得は別途Worker設定が必要な試験機能です。</p></details></div><div class="panel" data-ui16-panel="app" id="release30"><h2>試験利用チェック</h2><p class="hint">実際に試した項目だけ記録。家計データは送信しません。</p><div id="releaseRows30"></div><p id="releaseCount30" role="status" class="hint"></p><button type="button" class="secondary full" id="releaseExport30">確認結果を保存</button></div>`);
 function renderRelease30(){$('releaseRows30').innerHTML=reviewList30.map((n,i)=>`<label class="rc30-check"><span>${esc(n)}</span><select aria-label="${esc(n)}" data-release30="${i}">${[['','未確認'],['ok','OK'],['ng','要調整'],...(i===7||i===8||i===10?[['skip','使わない']]:[])].map(([v,l])=>`<option value="${v}" ${checks30[i]===v?'selected':''}>${l}</option>`).join('')}</select></label>`).join('');$('releaseCount30').textContent=`必須 ${[0,1,2,3,4,5,6,9,11].filter(i=>checks30[i]==='ok').length}/9 確認済み`;}renderRelease30();
 $('releaseRows30').onchange=e=>{const s=e.target.closest('[data-release30]');if(!s)return;checks30[s.dataset.release30]=s.value;try{localStorage.setItem(reviewKey30,JSON.stringify(checks30));}catch{alert('確認結果を端末に保存できません。ファイルに出力してください。');}renderRelease30();};
-$('releaseExport30').onclick=()=>{const names={'':'未確認',ok:'OK',ng:'要調整',skip:'使わない'};download('YOHAKU-RC60-review.txt','YOHAKU 1.0.0-rc.60'+(Trial38?'（練習モード）':'')+'\n'+reviewList30.map((n,i)=>n+'：'+(names[checks30[i]]||'未確認')).join('\n')+'\n気になる点：\n');};
+$('releaseExport30').onclick=()=>{const names={'':'未確認',ok:'OK',ng:'要調整',skip:'使わない'};download('YOHAKU-RC61-review.txt','YOHAKU 1.0.0-rc.61'+(Trial38?'（練習モード）':'')+'\n'+reviewList30.map((n,i)=>n+'：'+(names[checks30[i]]||'未確認')).join('\n')+'\n気になる点：\n');};
 
 
 // RC3: verified, append-only Drive backup. Never silently replace finance records.
@@ -2100,7 +2144,7 @@ if(!Trial38)setInterval(()=>{if(document.hidden)return;if(auto40)autoTick40();if
 
 // Keep the release review device-local and support plain-text feedback without private records.
 $('releaseExport30').insertAdjacentHTML('beforebegin','<label for="releaseNotes32">調整したいところ（任意）</label><textarea id="releaseNotes32" rows="3" maxlength="2000" placeholder="例：明細の文字が小さい" autocomplete="off"></textarea><p class="hint">個人情報・金額・APIキーは書かないでください。メモは出力時のみ含めます。</p>');
-$('releaseExport30').onclick=()=>{const names={'':'未確認',ok:'OK',ng:'要調整',skip:'使わない'};download('YOHAKU-RC60-review.txt','YOHAKU 1.0.0-rc.60'+(Trial38?'（練習モード）':'')+'\n'+reviewList30.map((n,i)=>n+'：'+(names[checks30[i]]||'未確認')).join('\n')+'\n気になる点：\n'+$('releaseNotes32').value+'\n');};
+$('releaseExport30').onclick=()=>{const names={'':'未確認',ok:'OK',ng:'要調整',skip:'使わない'};download('YOHAKU-RC61-review.txt','YOHAKU 1.0.0-rc.61'+(Trial38?'（練習モード）':'')+'\n'+reviewList30.map((n,i)=>n+'：'+(names[checks30[i]]||'未確認')).join('\n')+'\n気になる点：\n'+$('releaseNotes32').value+'\n');};
 
 
 // Prepare a verified encrypted file, then share via an explicit fresh user gesture.
@@ -2854,7 +2898,7 @@ if(!('TextDetector' in window)){$('localOCR').hidden=true;$('localOCR').insertAd
 $('edit10').insertAdjacentHTML('afterend',`<section id="detail32" hidden><div class="ui16-heading"><h2>収支の詳細</h2></div><div class="panel"><div id="detailBody32"></div><div id="detailActions32" class="edit10buttons"><button type="button" id="detailEdit32">編集</button><button type="button" class="secondary danger" id="detailDelete32">削除</button></div></div></section>`);
 let detailRef32=null,detailEdit32=false;
 function detailRecord32(){return detailRef32&&(detailRef32.isIn?data.incomes:data.expenses).find(x=>x.id===detailRef32.id);}
-function drawDetail32(){const x=detailRecord32();$('detailActions32').hidden=!x;if(!x){$('detailBody32').innerHTML='<p class="hint">明細が見つかりません。</p>';return;}const isIn=detailRef32.isIn,links=editLinks10(x.id),method=isIn?'入金':x.method==='card'?'カード一括':x.method==='cash'?'現金・デビット':'その他・記録のみ';const fields=[['日付',x.date],['カテゴリ',x.category],['小カテゴリ',subName45(x.category,x.detailTag)],['口座・カード',acc(x.accountId)?.name||'未指定'],['支払方法',method],['残高への反映',x.cashApplied?'反映済み':'記録のみ'],...(!isIn&&x.fixed26?[['固定費','固定費として記録']]:[]),...(links.direct.length?links.direct.map(e=>['支払予定',e.date+' / '+yen(e.amount)+(e.done?'（精算済み）':'（未精算）')]):[])];$('detailBody32').innerHTML=`<p class="hint">${isIn?'収入':'支出'}</p><h2 class="detail32-name">${esc(x.name)}</h2><div class="detail32-amount ${isIn?'good':''}">${isIn?'+':'−'}${yen(x.amount)}</div>${fields.filter(r=>r[1]).map(([k,v])=>`<div class="detail32-row"><span class="hint">${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}${x.items?.length?`<h3>商品内訳</h3>${x.items.map(i=>`<div class="detail32-row"><span>${esc(i.name)} × ${esc(i.qty)}${i.category10?'<small class="hint"> '+esc(i.category10)+'</small>':''}</span><b>${yen(i.qty*i.unit)}</b></div>`).join('')}`:''}`;}
+function drawDetail32(){const x=detailRecord32();$('detailActions32').hidden=!x;if(!x){$('detailBody32').innerHTML='<p class="hint">明細が見つかりません。</p>';return;}const isIn=detailRef32.isIn,links=editLinks10(x.id),method=isIn?'入金':x.method==='card'?'カード一括':x.method==='cash'?'現金・デビット':'その他・記録のみ';const fields=[['日付',x.date],['カテゴリ',x.category],['小カテゴリ',subName45(x.category,x.detailTag)],['口座・カード',acc(x.accountId)?.name||'未指定'],['支払方法',method],['残高への反映',x.cashApplied?'反映済み':'記録のみ'],...(!isIn&&x.fixed26?[['固定費','固定費として記録']]:[]),...(links.direct.length?links.direct.map(e=>['支払予定',e.date+' / '+yen(e.amount)+(e.done?'（精算済み）':'（未精算）')]):[])];$('detailBody32').innerHTML=`<p class="hint">${isIn?'収入':'支出'}</p><h2 class="detail32-name">${esc(x.name)}</h2><div class="detail32-amount ${isIn?'good':''}">${isIn?'+':'−'}${yen(x.amount)}</div>${x.items?.length?`<div class="receipt61-detail-items"><h3>品目一覧（${x.items.length}品）</h3>${x.items.map(i=>`<div class="detail32-row"><span>${esc(i.name)} × ${esc(i.qty)}${i.category10?'<small class="hint"> '+esc(i.category10)+'</small>':''}</span><b>${yen(i.qty*i.unit)}</b></div>`).join('')}</div>`:''}${fields.filter(r=>r[1]).map(([k,v])=>`<div class="detail32-row"><span class="hint">${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}`;}
 const actionBefore32=action;action=function(a,id){if(a==='detailIncome32'||a==='detailExpense32'){detailRef32={id,isIn:a==='detailIncome32'};if(detailRecord32())go('detail32');return;}return actionBefore32(a,id);};
 $('detailEdit32').onclick=()=>{if(!detailRecord32()||!ready44())return;detailEdit32=true;editOpen10(detailRef32.id,detailRef32.isIn);};
 $('detailDelete32').onclick=()=>{if(!detailRecord32()||!ready44())return;action(detailRef32.isIn?'deleteIncome':'deleteExpense',detailRef32.id);if(!detailRecord32()){if(route29index>0)route29back();else go('ledger22');}else drawDetail32();};
@@ -3169,13 +3213,91 @@ function installEntryFlow37(entry){
    if(!q)return;
    q.cameraEpoch++;const stream=q.stream;q.stream=null;q.video.srcObject=null;
    if(stream)for(const track of stream.getTracks())track.stop();
-   q.shutter.disabled=false;q.cameraView.setAttribute('data-state','idle');
+   q.cameraOpening=false;q.capturing=false;q.shutter.disabled=false;q.cameraView.setAttribute('data-state','idle');
  }
  function clearPhoto59(q){
    q.epoch++;q.controller?.abort();q.blob=null;q.consent.checked=false;
    if(q.url)URL.revokeObjectURL(q.url);q.url=null;q.preview.removeAttribute('src');q.preview.hidden=true;
  }
  // RC60: match the saved image to the visible center-cropped live preview.
+ // RC61: split a single long receipt into up to four local photos and prepare one labelled image.
+ const receiptLimit61=4;
+ function sheetPlan61(sizes){
+   const w=Math.max(...sizes.map(s=>s.w)),h=Math.max(...sizes.map(s=>s.h)),label=48;let best=null;
+   for(let cols=1;cols<=sizes.length;cols++){
+     const rows=Math.ceil(sizes.length/cols),width=w*cols,height=(h+label)*rows;
+     const scale=Math.min(1,3600/width,3600/height,Math.sqrt(8000000/(width*height)));
+     if(!best||scale>best.scale)best={cols,rows,w,h,label,width,height,scale};
+   }return best;
+ }
+ async function receiptSheet61(parts){
+   const images=[],urls=[],canvas=E('canvas');
+   try{
+     for(const blob of parts){
+       const url=URL.createObjectURL(blob);urls.push(url);const img=new Image();
+       await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(Error('撮影した写真を開けません'));img.src=url;});
+       if(!img.naturalWidth||!img.naturalHeight)throw Error('写真のサイズを確認できません');images.push(img);
+     }
+     const plan=sheetPlan61(images.map(i=>({w:i.naturalWidth,h:i.naturalHeight})));
+     canvas.width=Math.max(1,Math.floor(plan.width*plan.scale));canvas.height=Math.max(1,Math.floor(plan.height*plan.scale));
+     const c=canvas.getContext('2d',{alpha:false});if(!c)throw Error('写真をまとめられません');
+     c.fillStyle='#fff';c.fillRect(0,0,canvas.width,canvas.height);
+     images.forEach((img,i)=>{
+       const x=(i%plan.cols)*plan.w*plan.scale,y=Math.floor(i/plan.cols)*(plan.h+plan.label)*plan.scale;
+       c.fillStyle='#141414';c.font='bold '+Math.max(18,Math.floor(plan.label*.65*plan.scale))+'px sans-serif';
+       c.fillText('PART '+(i+1)+' / '+images.length,x+8,y+Math.max(19,plan.label*.75*plan.scale));
+       c.drawImage(img,x+(plan.w-img.naturalWidth)*plan.scale/2,y+plan.label*plan.scale,img.naturalWidth*plan.scale,img.naturalHeight*plan.scale);
+     });
+     const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.94));if(!blob)throw Error('写真をまとめられません');
+     return await compressReceipt33(blob);
+   }finally{for(const url of urls)URL.revokeObjectURL(url);canvas.width=canvas.height=1;}
+ }
+ function syncLong61(q){
+   q.longButton.setAttribute('aria-pressed',String(q.longMode));q.longText.textContent=q.longMode?(q.parts.length?q.parts.length+'枚 · 完了':'長いレシート ON'):'長いレシート';
+   q.longButton.disabled=q.capturing||q.partBusy||q.awaitMore;q.library.disabled=q.capturing||q.partBusy||q.awaitMore;
+   q.shutter.disabled=q.cameraOpening||q.capturing||q.partBusy||q.awaitMore;
+   q.morePanel.hidden=!q.awaitMore;q.moreText.textContent=q.parts.length+'枚撮影しました。'+(q.parts.length>=receiptLimit61?'上限に達しました。':'続きがあれば撮影してください。');
+   q.nextPart.hidden=q.parts.length>=receiptLimit61;q.nextPart.disabled=q.partBusy;q.finishPart.disabled=q.partBusy;
+ }
+ function resetLong61(q){q.longMode=false;q.parts=[];q.awaitMore=false;q.partBusy=false;q.sheetCount=1;syncLong61(q);}
+ function toggleLong61(q){
+   if(quick57!==q||q.capturing||q.partBusy||q.awaitMore||q.result||!q.cameraMode)return;
+   if(q.longMode&&q.parts.length){return finishLong61(q);}
+   q.longMode=!q.longMode;syncLong61(q);
+   if(q.longMode)q.cameraHint.textContent='上から順に撮影（最大4枚）';else q.cameraHint.textContent='レシート全体が入るように撮影';
+ }
+ function nextLong61(q){
+   if(quick57!==q||q.partBusy||q.parts.length>=receiptLimit61)return;
+   q.awaitMore=false;syncLong61(q);q.cameraHint.textContent='前の写真の末尾を1行ほど重ねて続きを撮影';
+ }
+ async function addPart61(q,file){
+   if(quick57!==q||q.result||q.busy||q.partBusy||q.awaitMore||q.parts.length>=receiptLimit61||!dialog.open)return;
+   const epoch=++q.epoch;q.partBusy=true;syncLong61(q);q.cameraHint.textContent='写真を準備中…';
+   try{
+     const blob=await compressReceipt33(file);
+     if(quick57!==q||q.epoch!==epoch||!dialog.open||document.body.classList.contains('vault-gated'))return;
+     q.parts.push(blob);q.awaitMore=true;q.cameraHint.textContent=q.parts.length+'枚撮影済み';
+   }catch(e){if(quick57===q&&q.epoch===epoch)q.cameraHint.textContent=e.message||'写真を準備できませんでした。';}
+   finally{if(quick57===q&&q.epoch===epoch){q.partBusy=false;syncLong61(q);}}
+ }
+ async function finishLong61(q){
+   if(quick57!==q||q.result||q.busy||q.partBusy||!q.parts.length||!dialog.open)return;
+   stopCamera59(q);const epoch=++q.epoch,parts=q.parts.slice();let failure='';q.partBusy=true;q.awaitMore=true;syncLong61(q);
+   q.cameraHint.textContent='写真をまとめています…';
+   try{
+     const blob=parts.length===1?parts[0]:await receiptSheet61(parts);
+     if(quick57!==q||q.epoch!==epoch||!dialog.open||document.body.classList.contains('vault-gated'))return;
+     q.sheetCount=parts.length;q.parts=[];q.longMode=false;q.awaitMore=false;q.partBusy=false;q.cameraMode=false;clearPhoto59(q);
+     presentReceipt61(q,blob);
+   }catch(e){if(quick57===q&&q.epoch===epoch){failure=e.message||'写真をまとめられませんでした。';q.cameraHint.textContent=failure;}}
+   finally{if(quick57===q&&q.epoch===epoch){q.partBusy=false;syncLong61(q);if(failure)q.moreText.textContent=failure;}}
+ }
+ function presentReceipt61(q,blob){
+   q.blob=blob;q.url=URL.createObjectURL(blob);q.preview.src=q.url;q.preview.hidden=false;q.preview.setAttribute('data-parts61',String(q.sheetCount));q.shoot.textContent='撮り直す';
+   q.status.textContent=Trial38?'写真を確認できます。練習モードではAIに送信しません。':connected57()?(q.sheetCount>1?q.sheetCount+'枚を1件のレシートとして読み取ります。':'写真を確認し、読み取りを開始してください。'):'写真を準備しました。AI接続設定後に撮影し直してください。';
+   q.availability();
+ }
+
  function receiptCrop60(w,h,viewW,viewH){
    if(!(w>0&&h>0&&viewW>0&&viewH>0))return {x:0,y:0,w,h};
    const aspect=viewW/viewH;let cw=w,ch=h;
@@ -3184,9 +3306,9 @@ function installEntryFlow37(entry){
  }
  async function startCamera59(q){
    if(quick57!==q||q.busy||q.result||!dialog.open)return;
-   stopCamera59(q);clearPhoto59(q);q.cameraMode=true;q.status.textContent='';q.availability();
+   stopCamera59(q);clearPhoto59(q);resetLong61(q);q.cameraMode=true;q.status.textContent='';q.availability();
    const ticket=q.cameraEpoch;
-   q.cameraView.setAttribute('data-state','opening');q.cameraHint.textContent='カメラを起動中…';q.shutter.disabled=true;
+   q.cameraOpening=true;q.cameraView.setAttribute('data-state','opening');q.cameraHint.textContent='カメラを起動中…';q.shutter.disabled=true;
    let stream=null;
    try{
      if(!navigator.mediaDevices?.getUserMedia)throw Error('カメラ非対応');
@@ -3197,7 +3319,7 @@ function installEntryFlow37(entry){
      }
      q.stream=stream;q.video.srcObject=stream;await q.video.play();
      if(quick57!==q||q.cameraEpoch!==ticket||!dialog.open){stream.getTracks().forEach(t=>t.stop());return;}
-     q.cameraView.setAttribute('data-state','ready');q.cameraHint.textContent='レシート全体が入るように撮影';q.shutter.disabled=false;
+     q.cameraOpening=false;q.cameraView.setAttribute('data-state','ready');q.cameraHint.textContent=q.longMode?'上から順に撮影（最大4枚）':'レシート全体が入るように撮影';syncLong61(q);
      for(const track of stream.getVideoTracks())track.addEventListener('ended',()=>{if(q.stream===stream){stopCamera59(q);q.cameraHint.textContent='カメラが停止しました。撮影ボタンから標準カメラを開けます。';}});
    }catch(e){
      if(stream)stream.getTracks().forEach(t=>t.stop());
@@ -3205,23 +3327,23 @@ function installEntryFlow37(entry){
    }
  }
  async function takePhoto59(q){
-   if(quick57!==q||q.busy||q.result||q.shutter.disabled)return;
+   if(quick57!==q||q.busy||q.result||q.shutter.disabled||q.partBusy||q.awaitMore)return;
    if(!q.stream){choosePhoto57(true);return;}
    const w=q.video.videoWidth,h=q.video.videoHeight;
    if(!w||!h){q.cameraHint.textContent='カメラ映像の準備ができてから撮影してください。';return;}
-   q.shutter.disabled=true;const canvas=E('canvas');let ticket;
+   q.capturing=true;syncLong61(q);const canvas=E('canvas');let ticket;
    try{
      const crop=receiptCrop60(w,h,q.cameraView.clientWidth,q.cameraView.clientHeight),scale=Math.min(1,3600/Math.max(crop.w,crop.h));canvas.width=Math.max(1,Math.round(crop.w*scale));canvas.height=Math.max(1,Math.round(crop.h*scale));
      const context=canvas.getContext('2d',{alpha:false});if(!context)throw Error('撮影できません');
-     context.drawImage(q.video,crop.x,crop.y,crop.w,crop.h,0,0,canvas.width,canvas.height);stopCamera59(q);ticket=q.cameraEpoch;
-     q.shutter.disabled=true;q.cameraHint.textContent='写真を準備中…';
+     context.drawImage(q.video,crop.x,crop.y,crop.w,crop.h,0,0,canvas.width,canvas.height);if(!q.longMode)stopCamera59(q);ticket=q.cameraEpoch;
+     q.capturing=true;syncLong61(q);q.cameraHint.textContent='写真を準備中…';
      const image=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.95));
      if(quick57!==q||q.cameraEpoch!==ticket||!dialog.open)return;
      if(!image)throw Error('撮影できませんでした');
-     await preparePhoto57(q,image);
+     q.capturing=false;await preparePhoto57(q,image);
    }catch(e){
      if(quick57===q&&(ticket===undefined||q.cameraEpoch===ticket)){stopCamera59(q);q.cameraHint.textContent='撮影できませんでした。標準カメラか写真選択をお試しください。';}
-   }finally{canvas.width=canvas.height=1;if(quick57===q&&q.cameraEpoch===ticket)q.shutter.disabled=false;}
+   }finally{canvas.width=canvas.height=1;if(quick57===q&&q.cameraEpoch===ticket){q.capturing=false;syncLong61(q);}}
  }
  function pauseCamera59(){
    const q=quick57;if(!q||!q.cameraMode)return;
@@ -3231,7 +3353,7 @@ function installEntryFlow37(entry){
  window.addEventListener('pagehide',pauseCamera59);
 
  function choosePhoto57(camera){
-   const q=quick57;if(!q||q.busy||q.result)return;stopCamera59(q);if(q.cameraMode)q.cameraHint.textContent='撮影ボタンで標準カメラを開くか、写真を選んでください。';
+   const q=quick57;if(!q||q.busy||q.result||q.capturing||q.partBusy||q.awaitMore)return;stopCamera59(q);if(q.cameraMode)q.cameraHint.textContent='撮影ボタンで標準カメラを開くか、写真を選んでください。';
    capture57.value='';if(camera)capture57.setAttribute('capture','environment');else capture57.removeAttribute('capture');
    capture57.click();
  }
@@ -3249,20 +3371,23 @@ function installEntryFlow37(entry){
    cameraView.append(video,guide,cameraHint);const controls=E('div','receipt59-controls');
    const library=B('','',()=>choosePhoto57(false));library.append(E('span','receipt59-control-icon','▧'),E('span','','写真を選ぶ'));library.setAttribute('aria-label','撮影済みの写真を選ぶ');
    const shutter=B('撮影','receipt59-shutter',()=>takePhoto59(q));shutter.setAttribute('aria-label','レシートを撮影');
-   const native=B('','',()=>choosePhoto57(true));native.append(E('span','receipt59-control-icon','📷'),E('span','','標準カメラ'));native.setAttribute('aria-label','標準カメラで撮影');
-   controls.append(library,shutter,native);camera.append(cameraView,controls);
-   const consent=E('input');consent.type='checkbox';consent.id='receiptConsent57';const consentLabel=E('label','checkline');consentLabel.append(consent,document.createTextNode(' 写真の内容・個人情報・Gemini APIの利用料金を確認しました'));
-   const privacy=E('p','receipt57-warning','写真と読み取り条件だけを設定済みのWorkers経由でGoogle Geminiへ送信します。氏名・会員番号・カード情報などが写っていないか確認してください。必要な場合は加工した写真を選んでください。');
+   const longButton=B('','',()=>toggleLong61(q)),longText=E('span','','長いレシート');longButton.append(E('span','receipt59-control-icon','▤'),longText);longButton.setAttribute('aria-label','長いレシートの撮影');longButton.setAttribute('aria-pressed','false');
+   const morePanel=E('div','receipt61-more'),moreCard=E('div'),moreText=E('p'),moreActions=E('div','receipt61-more-actions');
+   morePanel.hidden=true;morePanel.setAttribute('role','group');morePanel.setAttribute('aria-label','長レシートの続きを撮影');
+   const nextPart=B('続きを撮影','secondary',()=>nextLong61(q)),finishPart=B('撮影完了','',()=>finishLong61(q));moreActions.append(nextPart,finishPart);moreCard.append(E('h3','','続きも撮影しますか？'),moreText,moreActions);morePanel.append(moreCard);cameraView.append(morePanel);
+   controls.append(library,shutter,longButton);camera.append(cameraView,controls);
+   const consent=E('input');consent.type='checkbox';consent.id='receiptConsent57';const consentLabel=E('label','checkline');consentLabel.append(consent,document.createTextNode(' 写真の内容・個人情報・Gemini APIの利用料金を確認し、この端末で今後もレシートの送信を許可します'));
+   const privacy=E('p','receipt57-warning','初回のみ：今後「読み取る」を押した写真と読み取り条件を、設定済みのWorkers経由でGoogle Geminiへ送信します。氏名・会員番号・カード情報などを確認し、必要なら加工してください。許可はAI接続設定からリセットできます。');
    const run=B('読み取る','full',()=>runQuick57(q));run.id='receiptRun57';run.disabled=true;
    const settings=B('AI接続設定','secondary full receipt60-settings',()=>{dismiss();go('ai');showAI18('connection');});settings.hidden=connected57()||Trial38;
    const local=B('手入力・端末の文字認識','secondary full receipt60-manual',()=>{popPage();openReceipt();});
-   const q={p,preview,status,actions,shoot,pick,consent,consentLabel,privacy,run,settings,local,blob:null,url:null,epoch:0,busy:false,controller:null,result:false,camera,cameraView,cameraHint,video,shutter,library,native,cameraEpoch:0,cameraMode:true,stream:null};
+   const q={p,preview,status,actions,shoot,pick,consent,consentLabel,privacy,run,settings,local,blob:null,url:null,epoch:0,busy:false,controller:null,result:false,camera,cameraView,cameraHint,video,shutter,library,cameraEpoch:0,cameraMode:true,stream:null,cameraOpening:false,capturing:false,longMode:false,parts:[],partBusy:false,awaitMore:false,sheetCount:1,longButton,longText,morePanel,moreText,nextPart,finishPart};
    quick57=q;
    function availability(){
      const enabled=connected57();
      q.p.setAttribute('data-camera60',String(q.cameraMode));q.camera.hidden=!q.cameraMode;q.actions.hidden=q.cameraMode;
-     q.consentLabel.hidden=!enabled||!q.blob||q.cameraMode;q.privacy.hidden=!enabled||!q.blob||q.cameraMode;
-     q.run.hidden=!q.blob||q.cameraMode;q.run.disabled=!q.blob||!q.consent.checked||q.busy||!enabled||q.cameraMode;
+     const allowed=receiptCurrentAllowed61();if(enabled&&!allowed)q.privacy.textContent='初回のみ：今後「読み取る」を押した写真と読み取り条件を '+new URL(aiURL()).hostname+' 経由でGoogle Geminiへ送信します。氏名・会員番号・カード情報などを確認し、必要なら加工してください。許可はAI接続設定からリセットできます。';q.consentLabel.hidden=!enabled||!q.blob||q.cameraMode||allowed;q.privacy.hidden=q.consentLabel.hidden;
+     q.run.textContent=allowed?'読み取る':'同意して読み取る';q.run.hidden=!q.blob||q.cameraMode;q.run.disabled=!q.blob||(!allowed&&!q.consent.checked)||q.busy||!enabled||q.cameraMode;
      q.settings.hidden=enabled||Trial38;
    }
    q.availability=availability;consent.onchange=availability;
@@ -3270,7 +3395,7 @@ function installEntryFlow37(entry){
    if(Trial38)status.textContent='練習モードでは外部送信しません。手入力・端末の文字認識を利用できます。';
    else if(!connected57())status.textContent='AIで読み取るには接続設定が必要です。撮影・選択した画像はまだ送信されません。';
    pushPage('レシート',p,()=>{
-     stopCamera59(q);q.epoch++;q.controller?.abort();q.blob=null;q.consent.checked=false;
+     stopCamera59(q);q.epoch++;q.controller?.abort();q.parts=[];q.blob=null;q.consent.checked=false;
      if(q.url)URL.revokeObjectURL(q.url);q.url=null;preview.removeAttribute('src');capture57.value='';
      if(quick57===q)quick57=null;
    });
@@ -3282,22 +3407,21 @@ function installEntryFlow37(entry){
    const q=quick57,f=capture57.files?.[0];capture57.value='';capture57.removeAttribute('capture');if(!q||!f||q.result)return;return preparePhoto57(q,f);
  });
  async function preparePhoto57(q,f){
-   if(quick57!==q||q.result||q.busy||!dialog.open)return;stopCamera59(q);clearPhoto59(q);const epoch=q.epoch;q.cameraMode=false;
+   if(quick57!==q||q.result||q.busy||!dialog.open)return;if(q.longMode&&q.cameraMode)return addPart61(q,f);stopCamera59(q);clearPhoto59(q);const epoch=q.epoch;q.cameraMode=false;q.sheetCount=1;
    q.status.textContent='写真を端末内で準備中…';q.availability();
    try{
      const blob=await compressReceipt33(f);
      if(quick57!==q||q.epoch!==epoch||!dialog.open||document.body.classList.contains('vault-gated'))return;
-     q.blob=blob;q.url=URL.createObjectURL(blob);q.preview.src=q.url;q.preview.hidden=false;q.shoot.textContent='撮り直す';
-     q.status.textContent=Trial38?'写真を確認できます。練習モードではAIに送信しません。':connected57()?'写真を確認し、読み取りを開始してください。':'写真を準備しました。AI接続設定後に撮影し直してください。';
+     presentReceipt61(q,blob);
    }catch(e){if(quick57===q&&q.epoch===epoch)q.status.textContent=e.message||'画像を準備できませんでした。';}
    finally{if(quick57===q&&q.epoch===epoch)q.availability();}
  }
  async function runQuick57(q){
-   if(quick57!==q||q.busy||!q.blob||!q.consent.checked||Trial38||document.body.classList.contains('vault-gated'))return;
+   if(quick57!==q||q.busy||!q.blob||(!q.consent.checked&&!receiptCurrentAllowed61())||Trial38||document.body.classList.contains('vault-gated'))return;
    if(aiBusy||credBusy17){q.status.textContent='別のAI処理中です。完了後にもう一度お試しください。';return;}
    let endpoint;try{endpoint=aiURL();}catch(e){q.status.textContent=e.message;return;}
    const token=$('aiToken').value.trim();if(token.length<32){q.status.textContent='AI接続設定を確認してください。';return;}
-   if(!confirm('確認したレシート写真を '+new URL(endpoint).hostname+' 経由でGoogle Geminiへ送信します。よろしいですか？'))return;
+   if(!receiptAllowed61(endpoint)){if(!q.consent.checked)return;receiptGrant61(endpoint);}
    const epoch=q.epoch,blob=q.blob,crev=credRevision17,controller=new AbortController();
    const current=()=>quick57===q&&dialog.open&&active==='add'&&q.epoch===epoch&&!controller.signal.aborted&&!document.body.classList.contains('vault-gated')&&crev===credRevision17&&$('aiToken').value.trim()===token&&aiURL()===endpoint;
    q.controller=controller;q.busy=true;aiBusy=true;q.shoot.disabled=q.pick.disabled=true;q.consent.checked=false;q.consent.disabled=true;q.availability();q.status.textContent='レシートを読み取り中…';
@@ -3305,7 +3429,7 @@ function installEntryFlow37(entry){
    try{
      const uri=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error('画像を読み込めませんでした。'));reader.readAsDataURL(blob);});
      if(!current())return;
-     const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({task:'receipt',text:receiptPrompt58,image:{mime:blob.type,base64:uri.split(',')[1]},demo:false,consent:true}),credentials:'omit',redirect:'error',cache:'no-store',signal:controller.signal});
+     const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({task:'receipt',text:receiptPrompt58+(q.sheetCount>1?'\nこの画像には同じ1枚の長いレシートを上から順に分割撮影したPART 1〜'+q.sheetCount+'が、番号順（左から右、上から下）で配置されています。全PARTを1回の買い物として読み取ってください。隣り合う写真の重複した同一行だけを二重計上せず、別の同名商品の行は残してください。合計は最終の税込支払い額のみを採用し、各PARTの小計や合計を足し合わせないでください。重複・欠落が判断できない場合はnotesに明示してください。複数の別レシートと判断される場合はtotalをnullにしてnotesで確認を求めてください。':''),image:{mime:blob.type,base64:uri.split(',')[1]},demo:false,consent:true}),credentials:'omit',redirect:'error',cache:'no-store',signal:controller.signal});
      const payload=await aiPayload23(response);
      if(!response.ok)throw Error(aiError23(response,payload));
      if(!aiValidResult('receipt',payload.result))throw Error('読み取り結果の形式が不正です。');
@@ -3393,7 +3517,7 @@ function installEntryFlow37(entry){
      if(saveNow&&method.value!=='card'){form.requestSubmit();}else if(saveNow){toast('カードの引き落とし日を確認して保存してください。');}else toast('読み取り結果を記帳に反映しました。');
    };
    bottom.append(error,B('保存','full',()=>commit(true)),B('記帳画面で確認・編集','secondary full',()=>commit(false)));
-   p.append(tabs,storePane,itemsPane,note,photoCheck,bottom);switchTab(false);body.scrollTop=0;
+   p.append(tabs,storePane,itemsPane,note,photoCheck,bottom);switchTab(recs.length>0);body.scrollTop=0;
  }
 
  // If the user goes back to normal entry, keep the recognized items one tap away without opening the camera again.
